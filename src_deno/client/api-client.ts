@@ -197,6 +197,8 @@ import type {
   DndSetSnoozeRequest,
   DndTeamInfoRequest,
   EmojiListRequest,
+  EntityAcknowledgeCommentActionRequest,
+  EntityPresentCommentsRequest,
   EntityPresentDetailsRequest,
   FilesCompleteUploadExternalRequest,
   FilesDeleteRequest,
@@ -225,6 +227,7 @@ import type {
   MigrationExchangeRequest,
   OAuthV2AccessRequest,
   OAuthV2ExchangeRequest,
+  OAuthV2UserAccessRequest,
   OpenIDConnectTokenRequest,
   OpenIDConnectUserInfoRequest,
   PinsAddRequest,
@@ -267,6 +270,9 @@ import type {
   TeamIntegrationLogsRequest,
   TeamPreferencesListRequest,
   TeamProfileGetRequest,
+  TodosCreateRequest,
+  TodosListRequest,
+  TodosUpdateRequest,
   ToolingTokensRotateRequest,
   UsergroupsCreateRequest,
   UsergroupsDisableRequest,
@@ -479,6 +485,8 @@ import type {
   DndSetSnoozeResponse,
   DndTeamInfoResponse,
   EmojiListResponse,
+  EntityAcknowledgeCommentActionResponse,
+  EntityPresentCommentsResponse,
   EntityPresentDetailsResponse,
   FilesCompleteUploadExternalResponse,
   FilesDeleteResponse,
@@ -499,6 +507,7 @@ import type {
   MigrationExchangeResponse,
   OAuthV2AccessResponse,
   OAuthV2ExchangeResponse,
+  OAuthV2UserAccessResponse,
   OpenIDConnectTokenResponse,
   OpenIDConnectUserInfoResponse,
   PinsAddResponse,
@@ -595,6 +604,11 @@ import type { AgentsConversationsSetCommandsResponse } from "./custom-response/A
 import type { AgentsConversationsSetPropertiesResponse } from "./custom-response/AgentsConversationsSetPropertiesResponse.ts";
 import type { AgentsConversationsSetViewResponse } from "./custom-response/AgentsConversationsSetViewResponse.ts";
 import type { BlocksValidateResponse } from "./custom-response/BlocksValidateResponse.ts";
+import type {
+  TodosCreateResponse,
+  TodosListResponse,
+  TodosUpdateResponse,
+} from "./custom-response/TodosResponse.ts";
 import type { AgentsSessionsRenameResponse } from "./custom-response/AgentsSessionsRenameResponse.ts";
 import type { AgentsSessionsSetStatusResponse } from "./custom-response/AgentsSessionsSetStatusResponse.ts";
 import type { FilesUploadV2Response } from "./custom-response/FilesUploadV2Response.ts";
@@ -1758,11 +1772,17 @@ export class SlackAPIClient {
         bulkUpdate: this.#bindApiCall<
           AppsUserConnectionBulkUpdateRequest,
           AppsUserConnectionBulkUpdateResponse
-        >(this, "apps.user.connection.bulkUpdate"),
+        >(
+          this,
+          "apps.user.connection.bulkUpdate",
+        ),
         requestAuth: this.#bindApiCall<
           AppsUserConnectionRequestAuthRequest,
           AppsUserConnectionRequestAuthResponse
-        >(this, "apps.user.connection.requestAuth"),
+        >(
+          this,
+          "apps.user.connection.requestAuth",
+        ),
       },
     },
   };
@@ -2126,6 +2146,17 @@ export class SlackAPIClient {
   };
 
   public readonly entity = {
+    acknowledgeCommentAction: this.#bindApiCall<
+      EntityAcknowledgeCommentActionRequest,
+      EntityAcknowledgeCommentActionResponse
+    >(
+      this,
+      "entity.acknowledgeCommentAction",
+    ),
+    presentComments: this.#bindApiCall<
+      EntityPresentCommentsRequest,
+      EntityPresentCommentsResponse
+    >(this, "entity.presentComments"),
     presentDetails: this.#bindApiCall<
       EntityPresentDetailsRequest,
       EntityPresentDetailsResponse
@@ -2277,6 +2308,12 @@ export class SlackAPIClient {
         OAuthV2ExchangeRequest,
         OAuthV2ExchangeResponse
       >(this, "oauth.v2.exchange"),
+      user: {
+        access: this.#bindApiCall<
+          OAuthV2UserAccessRequest,
+          OAuthV2UserAccessResponse
+        >(this, "oauth.v2.user.access"),
+      },
     },
   };
 
@@ -2485,6 +2522,21 @@ export class SlackAPIClient {
         "team.externalTeams.disconnect",
       ),
     },
+  };
+
+  public readonly todos = {
+    create: this.#bindApiCall<TodosCreateRequest, TodosCreateResponse>(
+      this,
+      "todos.create",
+    ),
+    list: this.#bindNoArgAllowedApiCall<TodosListRequest, TodosListResponse>(
+      this,
+      "todos.list",
+    ),
+    update: this.#bindApiCall<TodosUpdateRequest, TodosUpdateResponse>(
+      this,
+      "todos.update",
+    ),
   };
 
   public readonly tooling = {
