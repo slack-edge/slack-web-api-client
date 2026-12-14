@@ -1,5 +1,7 @@
 import { SlackAPIConnectionError, SlackAPIError } from "../errors.ts";
 import type {
+  AdminAnalyticsChannelsActivityRequest,
+  AdminAnalyticsChannelsMetadataRequest,
   AdminAnalyticsGetFileRequest,
   AdminAppsActivitiesListRequest,
   AdminAppsApprovedListRequest,
@@ -25,6 +27,7 @@ import type {
   AdminConversationsBulkMoveRequest,
   AdminConversationsConvertToPrivateRequest,
   AdminConversationsConvertToPublicRequest,
+  AdminConversationsCreateForObjectsRequest,
   AdminConversationsCreateRequest,
   AdminConversationsDeleteRequest,
   AdminConversationsDisconnectSharedRequest,
@@ -33,6 +36,7 @@ import type {
   AdminConversationsGetCustomRetentionRequest,
   AdminConversationsGetTeamsRequest,
   AdminConversationsInviteRequest,
+  AdminConversationsLinkObjectsRequest,
   AdminConversationsLookupRequest,
   AdminConversationsRemoveCustomRetentionRequest,
   AdminConversationsRenameRequest,
@@ -44,6 +48,7 @@ import type {
   AdminConversationsSetCustomRetentionRequest,
   AdminConversationsSetTeamsRequest,
   AdminConversationsUnarchiveRequest,
+  AdminConversationsUnlinkObjectsRequest,
   AdminEmojiAddAliasRequest,
   AdminEmojiAddRequest,
   AdminEmojiListRequest,
@@ -108,13 +113,22 @@ import type {
   AgentsSessionsRenameRequest,
   AgentsSessionsSetStatusRequest,
   APITestRequest,
+  AppsAuthExternalDeleteRequest,
+  AppsAuthExternalGetRequest,
+  AppsCollaboratorsAddRequest,
+  AppsCollaboratorsListRequest,
+  AppsCollaboratorsRemoveRequest,
   AppsConnectionsOpenRequest,
+  AppsConnectManagerRequest,
   AppsDatastoreDeleteRequest,
   AppsDatastoreGetRequest,
   AppsDatastorePutRequest,
   AppsDatastoreQueryRequest,
   AppsDatastoreUpdateRequest,
+  AppsDisconnectManagerRequest,
   AppsEventAuthorizationsListRequest,
+  AppsManagedInstallRequest,
+  AppsManagedTeamAccessRevokeRequest,
   AppsManifestCreateRequest,
   AppsManifestDeleteRequest,
   AppsManifestExportRequest,
@@ -224,6 +238,8 @@ import type {
   FunctionsWorkflowsStepsListRequest,
   MigrationExchangeRequest,
   OAuthV2AccessRequest,
+  OAuthV2BeginShortTokenRotationRequest,
+  OAuthV2CompleteShortTokenRotationRequest,
   OAuthV2ExchangeRequest,
   OpenIDConnectTokenRequest,
   OpenIDConnectUserInfoRequest,
@@ -243,6 +259,8 @@ import type {
   SearchFilesRequest,
   SearchMessagesRequest,
   SlackAPIRequest,
+  SlackbotFeedbackListRequest,
+  SlackbotTracesListRequest,
   SlackListsAccessDeleteRequest,
   SlackListsAccessSetRequest,
   SlackListsCreateRequest,
@@ -301,6 +319,8 @@ import type {
   WorkflowsTriggersUpdateRequest,
 } from "./request.ts";
 import type {
+  AdminAnalyticsChannelsActivityResponse,
+  AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
   AdminAppsActivitiesListResponse,
   AdminAppsApprovedListResponse,
@@ -326,6 +346,7 @@ import type {
   AdminConversationsBulkMoveResponse,
   AdminConversationsConvertToPrivateResponse,
   AdminConversationsConvertToPublicResponse,
+  AdminConversationsCreateForObjectsResponse,
   AdminConversationsCreateResponse,
   AdminConversationsDeleteResponse,
   AdminConversationsDisconnectSharedResponse,
@@ -334,6 +355,7 @@ import type {
   AdminConversationsGetCustomRetentionResponse,
   AdminConversationsGetTeamsResponse,
   AdminConversationsInviteResponse,
+  AdminConversationsLinkObjectsResponse,
   AdminConversationsLookupResponse,
   AdminConversationsRemoveCustomRetentionResponse,
   AdminConversationsRenameResponse,
@@ -345,6 +367,7 @@ import type {
   AdminConversationsSetCustomRetentionResponse,
   AdminConversationsSetTeamsResponse,
   AdminConversationsUnarchiveResponse,
+  AdminConversationsUnlinkObjectsResponse,
   AdminEmojiAddAliasResponse,
   AdminEmojiAddResponse,
   AdminEmojiListResponse,
@@ -398,8 +421,17 @@ import type {
   AdminWorkflowsSearchResponse,
   AdminWorkflowsUnpublishResponse,
   ApiTestResponse,
+  AppsAuthExternalDeleteResponse,
+  AppsAuthExternalGetResponse,
+  AppsCollaboratorsAddResponse,
+  AppsCollaboratorsListResponse,
+  AppsCollaboratorsRemoveResponse,
   AppsConnectionsOpenResponse,
+  AppsConnectManagerResponse,
+  AppsDisconnectManagerResponse,
   AppsEventAuthorizationsListResponse,
+  AppsManagedInstallResponse,
+  AppsManagedTeamAccessRevokeResponse,
   AppsManifestCreateResponse,
   AppsManifestDeleteResponse,
   AppsManifestExportResponse,
@@ -498,6 +530,8 @@ import type {
   FunctionsCompleteSuccessResponse,
   MigrationExchangeResponse,
   OAuthV2AccessResponse,
+  OAuthV2BeginShortTokenRotationResponse,
+  OAuthV2CompleteShortTokenRotationResponse,
   OAuthV2ExchangeResponse,
   OpenIDConnectTokenResponse,
   OpenIDConnectUserInfoResponse,
@@ -516,6 +550,8 @@ import type {
   SearchAllResponse,
   SearchFilesResponse,
   SearchMessagesResponse,
+  SlackbotFeedbackListResponse,
+  SlackbotTracesListResponse,
   SlackListsAccessDeleteResponse,
   SlackListsAccessSetResponse,
   SlackListsCreateResponse,
@@ -1068,6 +1104,22 @@ export class SlackAPIClient {
         AdminAnalyticsGetFileRequest,
         AdminAnalyticsGetFileResponse
       >(this, "admin.analytics.getFile"),
+      channels: {
+        activity: this.#bindNoArgAllowedApiCall<
+          AdminAnalyticsChannelsActivityRequest,
+          AdminAnalyticsChannelsActivityResponse
+        >(
+          this,
+          "admin.analytics.channels.activity",
+        ),
+        metadata: this.#bindNoArgAllowedApiCall<
+          AdminAnalyticsChannelsMetadataRequest,
+          AdminAnalyticsChannelsMetadataResponse
+        >(
+          this,
+          "admin.analytics.channels.metadata",
+        ),
+      },
     },
     auth: {
       policy: {
@@ -1117,6 +1169,27 @@ export class SlackAPIClient {
         AdminConversationsArchiveRequest,
         AdminConversationsArchiveResponse
       >(this, "admin.conversations.archive"),
+      createForObjects: this.#bindApiCall<
+        AdminConversationsCreateForObjectsRequest,
+        AdminConversationsCreateForObjectsResponse
+      >(
+        this,
+        "admin.conversations.createForObjects",
+      ),
+      linkObjects: this.#bindApiCall<
+        AdminConversationsLinkObjectsRequest,
+        AdminConversationsLinkObjectsResponse
+      >(
+        this,
+        "admin.conversations.linkObjects",
+      ),
+      unlinkObjects: this.#bindApiCall<
+        AdminConversationsUnlinkObjectsRequest,
+        AdminConversationsUnlinkObjectsResponse
+      >(
+        this,
+        "admin.conversations.unlinkObjects",
+      ),
       bulkArchive: this.#bindApiCall<
         AdminConversationsBulkArchiveRequest,
         AdminConversationsBulkArchiveResponse
@@ -1684,6 +1757,56 @@ export class SlackAPIClient {
   };
 
   public readonly apps = {
+    auth: {
+      external: {
+        delete: this.#bindApiCall<
+          AppsAuthExternalDeleteRequest,
+          AppsAuthExternalDeleteResponse
+        >(this, "apps.auth.external.delete"),
+        get: this.#bindApiCall<
+          AppsAuthExternalGetRequest,
+          AppsAuthExternalGetResponse
+        >(this, "apps.auth.external.get"),
+      },
+    },
+    collaborators: {
+      add: this.#bindApiCall<
+        AppsCollaboratorsAddRequest,
+        AppsCollaboratorsAddResponse
+      >(this, "apps.collaborators.add"),
+      list: this.#bindApiCall<
+        AppsCollaboratorsListRequest,
+        AppsCollaboratorsListResponse
+      >(this, "apps.collaborators.list"),
+      remove: this.#bindApiCall<
+        AppsCollaboratorsRemoveRequest,
+        AppsCollaboratorsRemoveResponse
+      >(this, "apps.collaborators.remove"),
+    },
+    // Add to Slack: manager app methods
+    connectManager: this.#bindApiCall<
+      AppsConnectManagerRequest,
+      AppsConnectManagerResponse
+    >(this, "apps.connectManager"),
+    disconnectManager: this.#bindApiCall<
+      AppsDisconnectManagerRequest,
+      AppsDisconnectManagerResponse
+    >(this, "apps.disconnectManager"),
+    managedInstall: this.#bindApiCall<
+      AppsManagedInstallRequest,
+      AppsManagedInstallResponse
+    >(this, "apps.managedInstall"),
+    managed: {
+      teamAccess: {
+        revoke: this.#bindApiCall<
+          AppsManagedTeamAccessRevokeRequest,
+          AppsManagedTeamAccessRevokeResponse
+        >(
+          this,
+          "apps.managed.teamAccess.revoke",
+        ),
+      },
+    },
     connections: {
       open: this.#bindNoArgAllowedApiCall<
         AppsConnectionsOpenRequest,
@@ -1758,11 +1881,17 @@ export class SlackAPIClient {
         bulkUpdate: this.#bindApiCall<
           AppsUserConnectionBulkUpdateRequest,
           AppsUserConnectionBulkUpdateResponse
-        >(this, "apps.user.connection.bulkUpdate"),
+        >(
+          this,
+          "apps.user.connection.bulkUpdate",
+        ),
         requestAuth: this.#bindApiCall<
           AppsUserConnectionRequestAuthRequest,
           AppsUserConnectionRequestAuthResponse
-        >(this, "apps.user.connection.requestAuth"),
+        >(
+          this,
+          "apps.user.connection.requestAuth",
+        ),
       },
     },
   };
@@ -2277,6 +2406,20 @@ export class SlackAPIClient {
         OAuthV2ExchangeRequest,
         OAuthV2ExchangeResponse
       >(this, "oauth.v2.exchange"),
+      beginShortTokenRotation: this.#bindApiCall<
+        OAuthV2BeginShortTokenRotationRequest,
+        OAuthV2BeginShortTokenRotationResponse
+      >(
+        this,
+        "oauth.v2.beginShortTokenRotation",
+      ),
+      completeShortTokenRotation: this.#bindApiCall<
+        OAuthV2CompleteShortTokenRotationRequest,
+        OAuthV2CompleteShortTokenRotationResponse
+      >(
+        this,
+        "oauth.v2.completeShortTokenRotation",
+      ),
     },
   };
 
@@ -2360,6 +2503,21 @@ export class SlackAPIClient {
       this,
       "search.messages",
     ),
+  };
+
+  public readonly slackbot = {
+    feedback: {
+      list: this.#bindApiCall<
+        SlackbotFeedbackListRequest,
+        SlackbotFeedbackListResponse
+      >(this, "slackbot.feedback.list"),
+    },
+    traces: {
+      list: this.#bindApiCall<
+        SlackbotTracesListRequest,
+        SlackbotTracesListResponse
+      >(this, "slackbot.traces.list"),
+    },
   };
 
   public readonly slackLists = {

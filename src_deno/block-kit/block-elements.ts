@@ -417,6 +417,8 @@ export interface RichTextPreformatted extends RichTextBlockSubElement {
   type: "rich_text_preformatted";
   elements: AnyRichTextSectionElement[];
   border?: number;
+  // The language of the code block, used for syntax highlighting (e.g., "python", "javascript", "json")
+  language?: string;
 }
 export interface RichTextQuote extends RichTextBlockSubElement {
   type: "rich_text_quote";
@@ -444,7 +446,8 @@ export type AnyRichTextSectionElement =
   | RichTextSectionUsergroup
   | RichTextSectionDate
   | RichTextSectionBroadcast
-  | RichTextSectionColor;
+  | RichTextSectionColor
+  | RichTextSectionFile;
 
 export interface RichTextSectionElement {
   type:
@@ -457,7 +460,8 @@ export interface RichTextSectionElement {
     | "usergroup"
     | "date"
     | "broadcast"
-    | "color";
+    | "color"
+    | "file";
   style?: RichTextSectionElementStyle;
 }
 export interface RichTextSectionText extends RichTextSectionElement {
@@ -509,6 +513,14 @@ export interface RichTextSectionBroadcast extends RichTextSectionElement {
 export interface RichTextSectionColor extends RichTextSectionElement {
   type: "color";
   value: string;
+}
+// https://docs.slack.dev/reference/block-kit/block-elements/file-element
+export interface RichTextSectionFile extends RichTextSectionElement {
+  type: "file";
+  file_id: string;
+  text?: string; // title of the file
+  url?: string;
+  is_skill_invocation?: boolean;
 }
 
 export interface RichTextSectionElementStyle {

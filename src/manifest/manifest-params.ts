@@ -60,6 +60,8 @@ export interface ManifestOAuthConfig {
   scopes: ManifestOAuthScopes;
   redirect_urls?: string[];
   token_management_enabled?: boolean;
+  pkce_enabled?: boolean;
+  is_enterprise_managed_auth_supported?: boolean;
 }
 
 export interface ManifestOAuthScopes {
@@ -78,6 +80,14 @@ export interface ManifestSettings {
   socket_mode_enabled?: boolean;
   token_rotation_enabled?: boolean;
   function_runtime?: string;
+  managed_app_settings?: ManifestManagedAppSettings;
+}
+
+// Only a manager app (Add to Slack) can set these, with its user or bot token
+// https://docs.slack.dev/reference/app-manifest
+export interface ManifestManagedAppSettings {
+  external_app_management_url?: string;
+  is_install_from_slack_disabled?: boolean;
 }
 
 export interface ManifestEventSubscriptions {

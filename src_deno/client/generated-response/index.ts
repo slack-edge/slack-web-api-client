@@ -1,3 +1,5 @@
+export type { AdminAnalyticsChannelsActivityResponse } from "./AdminAnalyticsChannelsActivityResponse.ts";
+export type { AdminAnalyticsChannelsMetadataResponse } from "./AdminAnalyticsChannelsMetadataResponse.ts";
 export type { AdminAnalyticsGetFileResponse } from "./AdminAnalyticsGetFileResponse.ts";
 export type { AdminAppsActivitiesListResponse } from "./AdminAppsActivitiesListResponse.ts";
 export type { AdminAppsApproveResponse } from "./AdminAppsApproveResponse.ts";
@@ -23,6 +25,7 @@ export type { AdminConversationsBulkDeleteResponse } from "./AdminConversationsB
 export type { AdminConversationsBulkMoveResponse } from "./AdminConversationsBulkMoveResponse.ts";
 export type { AdminConversationsConvertToPrivateResponse } from "./AdminConversationsConvertToPrivateResponse.ts";
 export type { AdminConversationsConvertToPublicResponse } from "./AdminConversationsConvertToPublicResponse.ts";
+export type { AdminConversationsCreateForObjectsResponse } from "./AdminConversationsCreateForObjectsResponse.ts";
 export type { AdminConversationsCreateResponse } from "./AdminConversationsCreateResponse.ts";
 export type { AdminConversationsDeleteResponse } from "./AdminConversationsDeleteResponse.ts";
 export type { AdminConversationsDisconnectSharedResponse } from "./AdminConversationsDisconnectSharedResponse.ts";
@@ -31,6 +34,7 @@ export type { AdminConversationsGetConversationPrefsResponse } from "./AdminConv
 export type { AdminConversationsGetCustomRetentionResponse } from "./AdminConversationsGetCustomRetentionResponse.ts";
 export type { AdminConversationsGetTeamsResponse } from "./AdminConversationsGetTeamsResponse.ts";
 export type { AdminConversationsInviteResponse } from "./AdminConversationsInviteResponse.ts";
+export type { AdminConversationsLinkObjectsResponse } from "./AdminConversationsLinkObjectsResponse.ts";
 export type { AdminConversationsLookupResponse } from "./AdminConversationsLookupResponse.ts";
 export type { AdminConversationsRemoveCustomRetentionResponse } from "./AdminConversationsRemoveCustomRetentionResponse.ts";
 export type { AdminConversationsRenameResponse } from "./AdminConversationsRenameResponse.ts";
@@ -42,6 +46,7 @@ export type { AdminConversationsSetConversationPrefsResponse } from "./AdminConv
 export type { AdminConversationsSetCustomRetentionResponse } from "./AdminConversationsSetCustomRetentionResponse.ts";
 export type { AdminConversationsSetTeamsResponse } from "./AdminConversationsSetTeamsResponse.ts";
 export type { AdminConversationsUnarchiveResponse } from "./AdminConversationsUnarchiveResponse.ts";
+export type { AdminConversationsUnlinkObjectsResponse } from "./AdminConversationsUnlinkObjectsResponse.ts";
 export type { AdminConversationsWhitelistAddResponse } from "./AdminConversationsWhitelistAddResponse.ts";
 export type { AdminConversationsWhitelistListGroupsLinkedToChannelResponse } from "./AdminConversationsWhitelistListGroupsLinkedToChannelResponse.ts";
 export type { AdminConversationsWhitelistRemoveResponse } from "./AdminConversationsWhitelistRemoveResponse.ts";
@@ -98,8 +103,17 @@ export type { AdminWorkflowsPermissionsLookupResponse } from "./AdminWorkflowsPe
 export type { AdminWorkflowsSearchResponse } from "./AdminWorkflowsSearchResponse.ts";
 export type { AdminWorkflowsUnpublishResponse } from "./AdminWorkflowsUnpublishResponse.ts";
 export type { ApiTestResponse } from "./ApiTestResponse.ts";
+export type { AppsAuthExternalDeleteResponse } from "./AppsAuthExternalDeleteResponse.ts";
+export type { AppsAuthExternalGetResponse } from "./AppsAuthExternalGetResponse.ts";
+export type { AppsCollaboratorsAddResponse } from "./AppsCollaboratorsAddResponse.ts";
+export type { AppsCollaboratorsListResponse } from "./AppsCollaboratorsListResponse.ts";
+export type { AppsCollaboratorsRemoveResponse } from "./AppsCollaboratorsRemoveResponse.ts";
 export type { AppsConnectionsOpenResponse } from "./AppsConnectionsOpenResponse.ts";
+export type { AppsConnectManagerResponse } from "./AppsConnectManagerResponse.ts";
+export type { AppsDisconnectManagerResponse } from "./AppsDisconnectManagerResponse.ts";
 export type { AppsEventAuthorizationsListResponse } from "./AppsEventAuthorizationsListResponse.ts";
+export type { AppsManagedInstallResponse } from "./AppsManagedInstallResponse.ts";
+export type { AppsManagedTeamAccessRevokeResponse } from "./AppsManagedTeamAccessRevokeResponse.ts";
 export type { AppsManifestCreateResponse } from "./AppsManifestCreateResponse.ts";
 export type { AppsManifestDeleteResponse } from "./AppsManifestDeleteResponse.ts";
 export type { AppsManifestExportResponse } from "./AppsManifestExportResponse.ts";
@@ -204,6 +218,8 @@ export type { FunctionsCompleteErrorResponse } from "./FunctionsCompleteErrorRes
 export type { FunctionsCompleteSuccessResponse } from "./FunctionsCompleteSuccessResponse.ts";
 export type { MigrationExchangeResponse } from "./MigrationExchangeResponse.ts";
 export type { OAuthV2AccessResponse } from "./OAuthV2AccessResponse.ts";
+export type { OAuthV2BeginShortTokenRotationResponse } from "./OAuthV2BeginShortTokenRotationResponse.ts";
+export type { OAuthV2CompleteShortTokenRotationResponse } from "./OAuthV2CompleteShortTokenRotationResponse.ts";
 export type { OAuthV2ExchangeResponse } from "./OAuthV2ExchangeResponse.ts";
 export type { OpenIDConnectTokenResponse } from "./OpenIDConnectTokenResponse.ts";
 export type { OpenIDConnectUserInfoResponse } from "./OpenIDConnectUserInfoResponse.ts";
@@ -222,6 +238,8 @@ export type { RemindersListResponse } from "./RemindersListResponse.ts";
 export type { SearchAllResponse } from "./SearchAllResponse.ts";
 export type { SearchFilesResponse } from "./SearchFilesResponse.ts";
 export type { SearchMessagesResponse } from "./SearchMessagesResponse.ts";
+export type { SlackbotFeedbackListResponse } from "./SlackbotFeedbackListResponse.ts";
+export type { SlackbotTracesListResponse } from "./SlackbotTracesListResponse.ts";
 export type { SlackListsAccessDeleteResponse } from "./SlackListsAccessDeleteResponse.ts";
 export type { SlackListsAccessSetResponse } from "./SlackListsAccessSetResponse.ts";
 export type { SlackListsCreateResponse } from "./SlackListsCreateResponse.ts";
