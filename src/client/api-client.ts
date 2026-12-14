@@ -284,6 +284,24 @@ import type {
   WorkflowsTriggersListRequest,
   WorkflowsTriggersUpdateRequest,
   AdminAnalyticsGetFileRequest,
+  AdminAnalyticsChannelsActivityRequest,
+  AdminAnalyticsChannelsMetadataRequest,
+  AdminConversationsCreateForObjectsRequest,
+  AdminConversationsLinkObjectsRequest,
+  AdminConversationsUnlinkObjectsRequest,
+  AppsAuthExternalDeleteRequest,
+  AppsAuthExternalGetRequest,
+  AppsCollaboratorsAddRequest,
+  AppsCollaboratorsListRequest,
+  AppsCollaboratorsRemoveRequest,
+  AppsConnectManagerRequest,
+  AppsDisconnectManagerRequest,
+  AppsManagedInstallRequest,
+  AppsManagedTeamAccessRevokeRequest,
+  OAuthV2BeginShortTokenRotationRequest,
+  OAuthV2CompleteShortTokenRotationRequest,
+  SlackbotFeedbackListRequest,
+  SlackbotTracesListRequest,
   AdminAppsConfigLookupRequest,
   AdminAppsConfigSetRequest,
   AppsUserConnectionBulkUpdateRequest,
@@ -553,6 +571,24 @@ import type {
   SlackListsItemsDeleteMultipleResponse,
   SlackListsUpdateResponse,
   AdminAnalyticsGetFileResponse,
+  AdminAnalyticsChannelsActivityResponse,
+  AdminAnalyticsChannelsMetadataResponse,
+  AdminConversationsCreateForObjectsResponse,
+  AdminConversationsLinkObjectsResponse,
+  AdminConversationsUnlinkObjectsResponse,
+  AppsAuthExternalDeleteResponse,
+  AppsAuthExternalGetResponse,
+  AppsCollaboratorsAddResponse,
+  AppsCollaboratorsListResponse,
+  AppsCollaboratorsRemoveResponse,
+  AppsConnectManagerResponse,
+  AppsDisconnectManagerResponse,
+  AppsManagedInstallResponse,
+  AppsManagedTeamAccessRevokeResponse,
+  OAuthV2BeginShortTokenRotationResponse,
+  OAuthV2CompleteShortTokenRotationResponse,
+  SlackbotFeedbackListResponse,
+  SlackbotTracesListResponse,
   AdminAppsConfigLookupResponse,
   AdminAppsConfigSetResponse,
   AppsUserConnectionBulkUpdateResponse,
@@ -957,6 +993,16 @@ export class SlackAPIClient {
       // SHORTCUT: admin.analytics.getFile returns a gzipped export file unless metadata_only is true;
       // this JSON client only supports the metadata_only response. Add binary handling if raw exports are needed.
       getFile: this.#bindApiCall<AdminAnalyticsGetFileRequest, AdminAnalyticsGetFileResponse>(this, "admin.analytics.getFile"),
+      channels: {
+        activity: this.#bindNoArgAllowedApiCall<AdminAnalyticsChannelsActivityRequest, AdminAnalyticsChannelsActivityResponse>(
+          this,
+          "admin.analytics.channels.activity",
+        ),
+        metadata: this.#bindNoArgAllowedApiCall<AdminAnalyticsChannelsMetadataRequest, AdminAnalyticsChannelsMetadataResponse>(
+          this,
+          "admin.analytics.channels.metadata",
+        ),
+      },
     },
     auth: {
       policy: {
@@ -982,6 +1028,18 @@ export class SlackAPIClient {
     },
     conversations: {
       archive: this.#bindApiCall<AdminConversationsArchiveRequest, AdminConversationsArchiveResponse>(this, "admin.conversations.archive"),
+      createForObjects: this.#bindApiCall<AdminConversationsCreateForObjectsRequest, AdminConversationsCreateForObjectsResponse>(
+        this,
+        "admin.conversations.createForObjects",
+      ),
+      linkObjects: this.#bindApiCall<AdminConversationsLinkObjectsRequest, AdminConversationsLinkObjectsResponse>(
+        this,
+        "admin.conversations.linkObjects",
+      ),
+      unlinkObjects: this.#bindApiCall<AdminConversationsUnlinkObjectsRequest, AdminConversationsUnlinkObjectsResponse>(
+        this,
+        "admin.conversations.unlinkObjects",
+      ),
       bulkArchive: this.#bindApiCall<AdminConversationsBulkArchiveRequest, AdminConversationsBulkArchiveResponse>(
         this,
         "admin.conversations.bulkArchive",
@@ -1294,6 +1352,29 @@ export class SlackAPIClient {
   };
 
   public readonly apps = {
+    auth: {
+      external: {
+        delete: this.#bindApiCall<AppsAuthExternalDeleteRequest, AppsAuthExternalDeleteResponse>(this, "apps.auth.external.delete"),
+        get: this.#bindApiCall<AppsAuthExternalGetRequest, AppsAuthExternalGetResponse>(this, "apps.auth.external.get"),
+      },
+    },
+    collaborators: {
+      add: this.#bindApiCall<AppsCollaboratorsAddRequest, AppsCollaboratorsAddResponse>(this, "apps.collaborators.add"),
+      list: this.#bindApiCall<AppsCollaboratorsListRequest, AppsCollaboratorsListResponse>(this, "apps.collaborators.list"),
+      remove: this.#bindApiCall<AppsCollaboratorsRemoveRequest, AppsCollaboratorsRemoveResponse>(this, "apps.collaborators.remove"),
+    },
+    // Add to Slack: manager app methods
+    connectManager: this.#bindApiCall<AppsConnectManagerRequest, AppsConnectManagerResponse>(this, "apps.connectManager"),
+    disconnectManager: this.#bindApiCall<AppsDisconnectManagerRequest, AppsDisconnectManagerResponse>(this, "apps.disconnectManager"),
+    managedInstall: this.#bindApiCall<AppsManagedInstallRequest, AppsManagedInstallResponse>(this, "apps.managedInstall"),
+    managed: {
+      teamAccess: {
+        revoke: this.#bindApiCall<AppsManagedTeamAccessRevokeRequest, AppsManagedTeamAccessRevokeResponse>(
+          this,
+          "apps.managed.teamAccess.revoke",
+        ),
+      },
+    },
     connections: {
       open: this.#bindNoArgAllowedApiCall<AppsConnectionsOpenRequest, AppsConnectionsOpenResponse>(this, "apps.connections.open"),
     },
@@ -1563,6 +1644,14 @@ export class SlackAPIClient {
     v2: {
       access: this.#bindApiCall<OAuthV2AccessRequest, OAuthV2AccessResponse>(this, "oauth.v2.access"),
       exchange: this.#bindApiCall<OAuthV2ExchangeRequest, OAuthV2ExchangeResponse>(this, "oauth.v2.exchange"),
+      beginShortTokenRotation: this.#bindApiCall<OAuthV2BeginShortTokenRotationRequest, OAuthV2BeginShortTokenRotationResponse>(
+        this,
+        "oauth.v2.beginShortTokenRotation",
+      ),
+      completeShortTokenRotation: this.#bindApiCall<OAuthV2CompleteShortTokenRotationRequest, OAuthV2CompleteShortTokenRotationResponse>(
+        this,
+        "oauth.v2.completeShortTokenRotation",
+      ),
     },
   };
 
@@ -1598,6 +1687,15 @@ export class SlackAPIClient {
     all: this.#bindApiCall<SearchAllRequest, SearchAllResponse>(this, "search.all"),
     files: this.#bindApiCall<SearchFilesRequest, SearchFilesResponse>(this, "search.files"),
     messages: this.#bindApiCall<SearchMessagesRequest, SearchMessagesResponse>(this, "search.messages"),
+  };
+
+  public readonly slackbot = {
+    feedback: {
+      list: this.#bindApiCall<SlackbotFeedbackListRequest, SlackbotFeedbackListResponse>(this, "slackbot.feedback.list"),
+    },
+    traces: {
+      list: this.#bindApiCall<SlackbotTracesListRequest, SlackbotTracesListResponse>(this, "slackbot.traces.list"),
+    },
   };
 
   public readonly slackLists = {

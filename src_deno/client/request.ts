@@ -57,6 +57,22 @@ export interface AdminAnalyticsGetFileRequest extends SlackAPIRequest {
   date?: string;
   metadata_only?: boolean;
 }
+export type AdminAnalyticsChannelsPrivacy = "public" | "private" | "all";
+// https://docs.slack.dev/reference/methods/admin.analytics.channels.activity
+export interface AdminAnalyticsChannelsActivityRequest
+  extends SlackAPIRequest, CursorPaginationEnabled {
+  date?: string; // YYYY-MM-DD in UTC; defaults to the most recent day with data
+  team_id?: string;
+  privacy?: AdminAnalyticsChannelsPrivacy;
+  channel_ids?: string[]; // up to 500
+}
+// https://docs.slack.dev/reference/methods/admin.analytics.channels.metadata
+export interface AdminAnalyticsChannelsMetadataRequest
+  extends SlackAPIRequest, CursorPaginationEnabled {
+  team_id?: string;
+  privacy?: AdminAnalyticsChannelsPrivacy;
+  query?: string; // space-delimited search terms matched against channel names
+}
 export interface AdminAppsApproveRequest extends SlackAPIRequest {
   app_id?: string;
   request_id?: string;
@@ -188,6 +204,25 @@ export interface AdminConversationsCreateRequest extends SlackAPIRequest {
   description?: string;
   org_wide?: boolean;
   team_id?: string;
+}
+// https://docs.slack.dev/reference/methods/admin.conversations.createForObjects
+export interface AdminConversationsCreateForObjectsRequest
+  extends SlackAPIRequest {
+  object_id: string; // Salesforce object / record ID (15 or 18 digits)
+  salesforce_org_id: string;
+  invite_object_team?: boolean;
+}
+// https://docs.slack.dev/reference/methods/admin.conversations.linkObjects
+export interface AdminConversationsLinkObjectsRequest extends SlackAPIRequest {
+  channel: string;
+  record_id: string; // Salesforce record ID (15 or 18 digits)
+  salesforce_org_id: string;
+}
+// https://docs.slack.dev/reference/methods/admin.conversations.unlinkObjects
+export interface AdminConversationsUnlinkObjectsRequest
+  extends SlackAPIRequest {
+  channel: string;
+  new_name: string;
 }
 export interface AdminConversationsDeleteRequest extends SlackAPIRequest {
   channel_id: string;
@@ -692,6 +727,57 @@ export interface AppsEventAuthorizationsListRequest
   event_context: string;
 }
 
+// https://docs.slack.dev/reference/methods/apps.auth.external.delete
+export interface AppsAuthExternalDeleteRequest extends SlackAPIRequest {
+  app_id?: string;
+  provider_key?: string;
+  external_token_id?: string;
+}
+// https://docs.slack.dev/reference/methods/apps.auth.external.get
+export interface AppsAuthExternalGetRequest extends SlackAPIRequest {
+  external_token_id: string;
+  force_refresh?: boolean;
+}
+// https://docs.slack.dev/reference/methods/apps.collaborators.add
+export interface AppsCollaboratorsAddRequest extends SlackAPIRequest {
+  app_id: string;
+  user_id: string;
+}
+// https://docs.slack.dev/reference/methods/apps.collaborators.list
+export interface AppsCollaboratorsListRequest
+  extends SlackAPIRequest, CursorPaginationEnabled {
+  app_id: string;
+}
+// https://docs.slack.dev/reference/methods/apps.collaborators.remove
+export interface AppsCollaboratorsRemoveRequest extends SlackAPIRequest {
+  app_id: string;
+  user_id: string;
+}
+// https://docs.slack.dev/reference/methods/apps.connectManager
+export interface AppsConnectManagerRequest extends SlackAPIRequest {
+  app_id: string;
+}
+// https://docs.slack.dev/reference/methods/apps.disconnectManager
+export interface AppsDisconnectManagerRequest extends SlackAPIRequest {
+  app_id: string;
+}
+// https://docs.slack.dev/reference/methods/apps.managedInstall
+export interface AppsManagedInstallRequest extends SlackAPIRequest {
+  app_id: string;
+  team_id?: string; // mutually exclusive with team_ids
+  team_ids?: string[]; // mutually exclusive with team_id
+  exclude_future_workspaces?: boolean;
+  bot_scopes?: string[];
+  user_scopes?: string[];
+  request_approval?: boolean;
+  approval_request_reason?: string;
+}
+// https://docs.slack.dev/reference/methods/apps.managed.teamAccess.revoke
+export interface AppsManagedTeamAccessRevokeRequest extends SlackAPIRequest {
+  app_id: string;
+  team_ids: string[];
+  exclude_future_workspaces?: boolean;
+}
 export interface AppsManifestCreateRequest extends SlackAPIRequest {
   manifest: ManifestParams | string;
 }
@@ -714,6 +800,10 @@ export interface AppsUninstallRequest extends SlackAPIRequest {
   client_id: string;
   client_secret: string;
 }
+export interface AppsUserConnectionUpdateRequest extends SlackAPIRequest {
+  user_id?: string;
+  status?: string;
+}
 export interface AppsUserConnectionBulkUpdateRequest extends SlackAPIRequest {
   connected_user_ids?: string[];
   disconnected_user_ids?: string[];
@@ -723,10 +813,6 @@ export interface AppsUserConnectionRequestAuthRequest extends SlackAPIRequest {
   user_id?: string;
   // JSON object (or a serialized string) describing the primary provider
   primary_provider?: Record<string, any> | string;
-}
-export interface AppsUserConnectionUpdateRequest extends SlackAPIRequest {
-  user_id?: string;
-  status?: string;
 }
 
 /*
@@ -1514,7 +1600,8 @@ export interface MigrationExchangeRequest extends SlackAPIRequest {
  */
 export interface OAuthV2AccessRequest extends SlackAPIRequest {
   client_id: string;
-  client_secret: string;
+  client_secret?: string; // can be omitted when using PKCE with code_verifier
+  code_verifier?: string; // PKCE: the verifier used to generate the original code_challenge
   code?: string; // not required for token rotation
   redirect_uri?: string;
   grant_type?: string;
@@ -1523,6 +1610,20 @@ export interface OAuthV2AccessRequest extends SlackAPIRequest {
 export interface OAuthV2ExchangeRequest extends SlackAPIRequest {
   client_id: string;
   client_secret: string;
+}
+// https://docs.slack.dev/reference/methods/oauth.v2.beginShortTokenRotation
+export interface OAuthV2BeginShortTokenRotationRequest extends SlackAPIRequest {
+  client_id: string;
+  client_secret: string;
+  token: string; // the xoxp token being rotated
+}
+// https://docs.slack.dev/reference/methods/oauth.v2.completeShortTokenRotation
+export interface OAuthV2CompleteShortTokenRotationRequest
+  extends SlackAPIRequest {
+  client_id: string;
+  client_secret: string;
+  token: string; // the original short xoxp token passed to oauth.v2.beginShortTokenRotation
+  new_token: string; // the new xoxp token returned by oauth.v2.beginShortTokenRotation
 }
 
 /*
@@ -1615,6 +1716,24 @@ export interface SearchFilesRequest
   extends SlackAPIRequest, TraditionalPagingEnabled, Searchable {}
 export interface SearchMessagesRequest
   extends SlackAPIRequest, TraditionalPagingEnabled, Searchable {}
+
+/*
+ * `slackbot.*`
+ */
+// https://docs.slack.dev/reference/methods/slackbot.feedback.list
+export interface SlackbotFeedbackListRequest extends SlackAPIRequest {
+  since: number; // unix seconds, inclusive; must be within the last 30 days on the first page
+  until: number; // unix seconds, inclusive
+  limit?: number; // 1-200
+  cursor?: string;
+}
+// https://docs.slack.dev/reference/methods/slackbot.traces.list
+export interface SlackbotTracesListRequest extends SlackAPIRequest {
+  since: number; // unix seconds, inclusive; must be within the last 30 days on the first page
+  until: number; // unix seconds, inclusive
+  limit?: number; // 1-1000
+  cursor?: string;
+}
 
 /*
  * `slackLists.*`
