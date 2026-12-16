@@ -105,6 +105,49 @@ describe("Block Kit types", () => {
     ];
     assert.equal(blocks.length, 1);
   });
+
+  test("parse tag, citation, file, list_record and salesforce_data_field rich text elements", async () => {
+    const block: RichTextBlock = {
+      type: "rich_text",
+      elements: [
+        {
+          type: "rich_text_section",
+          elements: [
+            { type: "tag", text: "Done", color: "green", style: { bold: true } },
+            { type: "tag", text: "No color" },
+            {
+              type: "citation",
+              url: "https://example.com/report",
+              text: "Q4 report",
+              index: 1,
+              from_llm: true,
+              details: { citation_type: "web", display_name: "Example", title: "Q4 report", snippet: "Revenue grew" },
+            },
+            {
+              type: "citation",
+              url: "https://example.slack.com/archives/C123/p123",
+              text: "Thread",
+              is_slack_url: true,
+              details: { citation_type: "message", channel: "C123", message_ts: "1700000000.000100" },
+            },
+            { type: "citation", url: "https://x", text: "x", details: { citation_type: "file", file_id: "F1", descriptor: "Canvas" } },
+            { type: "citation", url: "https://x", text: "x", details: { citation_type: "external", app_name: "Drive" } },
+            { type: "citation", url: "https://x", text: "x", details: { citation_type: "memory", memory_id: "M1" } },
+            { type: "file", file_id: "F0123456789", text: "contract.pdf", url: "https://files.slack.com/f", is_skill_invocation: false },
+            { type: "list_record", file_id: "F0123456789", record_id: "Rec1", view_id: "View1", text: "Launch", url: "https://x" },
+            {
+              type: "salesforce_data_field",
+              salesforce_record_id: "001xx000003DGb2AAG",
+              salesforce_field_label: "Amount",
+              salesforce_field_api_name: "Amount__c",
+              salesforce_include_field_label: true,
+            },
+          ],
+        },
+      ],
+    };
+    assert.equal(block.elements[0].type, "rich_text_section");
+  });
   test("parse image blocks/elements", async () => {
     // Verify if this compiles
     const blocks: AnyMessageBlock[] = [
