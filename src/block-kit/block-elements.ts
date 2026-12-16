@@ -337,10 +337,30 @@ export type AnyRichTextSectionElement =
   | RichTextSectionUsergroup
   | RichTextSectionDate
   | RichTextSectionBroadcast
-  | RichTextSectionColor;
+  | RichTextSectionColor
+  | RichTextSectionTag
+  | RichTextSectionCitation
+  | RichTextSectionFile
+  | RichTextSectionListRecord
+  | RichTextSectionSalesforceDataField;
 
 export interface RichTextSectionElement {
-  type: "text" | "channel" | "user" | "emoji" | "link" | "team" | "usergroup" | "date" | "broadcast" | "color";
+  type:
+    | "text"
+    | "channel"
+    | "user"
+    | "emoji"
+    | "link"
+    | "team"
+    | "usergroup"
+    | "date"
+    | "broadcast"
+    | "color"
+    | "tag"
+    | "citation"
+    | "file"
+    | "list_record"
+    | "salesforce_data_field";
   style?: RichTextSectionElementStyle;
 }
 export interface RichTextSectionText extends RichTextSectionElement {
@@ -392,6 +412,79 @@ export interface RichTextSectionBroadcast extends RichTextSectionElement {
 export interface RichTextSectionColor extends RichTextSectionElement {
   type: "color";
   value: string;
+}
+// https://docs.slack.dev/reference/block-kit/block-elements/tag-element
+export type RichTextSectionTagColor = "gray" | "brown" | "purple" | "indigo" | "blue" | "green" | "yellow" | "orange" | "red";
+export interface RichTextSectionTag extends RichTextSectionElement {
+  type: "tag";
+  text: string;
+  color?: RichTextSectionTagColor;
+}
+// https://docs.slack.dev/reference/block-kit/block-elements/citation-element
+export interface RichTextSectionCitation extends RichTextSectionElement {
+  type: "citation";
+  url: string;
+  text: string;
+  index?: number;
+  details: AnyCitationDetails;
+  from_llm?: boolean;
+  is_slack_url?: boolean;
+}
+export type AnyCitationDetails =
+  | FileCitationDetails
+  | ExternalCitationDetails
+  | WebCitationDetails
+  | MessageCitationDetails
+  | MemoryCitationDetails;
+export interface FileCitationDetails {
+  citation_type: "file";
+  file_id?: string;
+  descriptor?: string;
+}
+export interface ExternalCitationDetails {
+  citation_type: "external";
+  app_name?: string;
+  app_icon_url?: string;
+}
+export interface WebCitationDetails {
+  citation_type: "web";
+  display_name?: string;
+  title?: string;
+  snippet?: string;
+}
+export interface MessageCitationDetails {
+  citation_type: "message";
+  channel?: string;
+  message_ts?: string;
+}
+export interface MemoryCitationDetails {
+  citation_type: "memory";
+  memory_id?: string;
+}
+// https://docs.slack.dev/reference/block-kit/block-elements/file-element
+export interface RichTextSectionFile extends RichTextSectionElement {
+  type: "file";
+  file_id: string;
+  text?: string;
+  url?: string;
+  is_skill_invocation?: boolean;
+}
+// https://docs.slack.dev/reference/block-kit/block-elements/list-record-element
+export interface RichTextSectionListRecord extends RichTextSectionElement {
+  type: "list_record";
+  file_id: string;
+  record_id?: string;
+  view_id?: string;
+  text?: string;
+  url?: string;
+}
+// https://docs.slack.dev/reference/block-kit/block-elements/salesforce-data-field-element
+export interface RichTextSectionSalesforceDataField extends RichTextSectionElement {
+  type: "salesforce_data_field";
+  salesforce_record_id: string;
+  salesforce_field_label?: string;
+  salesforce_field_api_name?: string;
+  salesforce_include_field_label?: boolean;
 }
 
 export interface RichTextSectionElementStyle {
