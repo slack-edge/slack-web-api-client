@@ -1,54 +1,52 @@
 # Releasing
 
-How to publish a new version of `slack-web-api-client` to npm.
-
-## Prerequisites
-
-- An npm account with publish access. Verify with:
-  ```
-  npm access list collaborators slack-web-api-client
-  ```
-- 2FA enabled on that npm account — the registry requires an OTP for publish.
+Merging a `version X.Y.Z` pull request releases `slack-web-api-client`. Nobody needs to run `npm publish` or enter a one-time password.
 
 ## Steps
 
-1. **Bump the version.** On a branch off `main`, edit `"version"` in `package.json`. Use a patch bump for additive/fix releases (project convention).
-2. **Open a PR titled `version X.Y.Z`** and merge it to `main` once CI is green.
-3. **Sync `main` locally:**
+1. **Bump the version** on a branch off `main`. This updates `package.json` and `package-lock.json`:
+   ```sh
+   npm version X.Y.Z --no-git-tag-version
    ```
-   git checkout main && git pull --ff-only
-   ```
-4. **Log in to npm** if `npm whoami` isn't already printing your username:
-   ```
-   npm login
-   ```
-5. **Publish:**
-   ```
-   npm publish
-   ```
-   The `prepublishOnly` script automatically runs `build:clean` + `ci-test` first. npm will then prompt for your 2FA OTP. To pass it inline (e.g. retrying after a timeout):
-   ```
-   npm publish --otp=123456
-   ```
-6. **Tag the published commit.** Lightweight tag with a `v` prefix, matching the convention used in [`slack-edge/slack-edge`](https://github.com/slack-edge/slack-edge/releases):
-   ```
-   git tag vX.Y.Z
-   git push origin vX.Y.Z
-   ```
-7. **Publish a GitHub Release** at `vX.Y.Z`. Match the style of recent slack-edge releases: title equal to the tag, body a short bulleted changelog of changes since the previous version (no headings or extra prose).
-   ```
-   gh release create vX.Y.Z --title vX.Y.Z --latest --notes "- First change
-   - Second change"
-   ```
-   Or omit `--notes` to draft the body interactively in `$EDITOR`.
+2. **Open a PR titled `version X.Y.Z`** and merge it once CI is green.
+
+The [Release workflow](.github/workflows/release.yml) then:
+
+- reruns the build and tests
+- publishes to npm with a provenance attestation
+- tags the commit `vX.Y.Z`
+- creates a GitHub release with notes generated from the merged PRs
+
+It runs on every push to `main` and does nothing if `vX.Y.Z` is already tagged.
+
+## One-time setup
+
+The workflow uses npm [trusted publishing](https://docs.npmjs.com/trusted-publishers/), so there is no npm token in this repo. A maintainer of the npm package has to connect it once, with 2FA enabled on their account:
+
+```sh
+npm login
+npm trust github slack-web-api-client --file release.yml --repo slack-edge/slack-web-api-client --allow-publish
+```
+
+Renaming `release.yml` breaks this connection until it is set up again.
+
+## If a release fails
+
+Fix the cause, then use **Re-run failed jobs** on the workflow run. A version that already reached npm is not published twice.
+
+To publish by hand instead, run this from an up-to-date `main`:
+
+```sh
+npm login
+npm publish
+```
+
+Then re-run the failed jobs to create the tag and GitHub release.
 
 ## Verifying the release
 
-Query the registry directly — `npm view` on your machine may hide freshly published versions if Safe-chain or a similar minimum-age filter is installed:
-
-```
-curl -s https://registry.npmjs.org/slack-web-api-client \
-  | jq '."dist-tags".latest, .time["X.Y.Z"]'
+```sh
+curl -s https://registry.npmjs.org/slack-web-api-client | jq '."dist-tags".latest'
 ```
 
-GitHub compare view: `https://github.com/slack-edge/slack-web-api-client/compare/PREV...X.Y.Z`
+npm can take a few minutes to show a new version.
