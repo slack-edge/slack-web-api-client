@@ -243,6 +243,15 @@ import type {
   SlackListsItemsListRequest,
   SlackListsItemsUpdateRequest,
   SlackListsUpdateRequest,
+  SlackbotSkillSetsCreateRequest,
+  SlackbotSkillSetsDeleteRequest,
+  SlackbotSkillSetsInfoRequest,
+  SlackbotSkillSetsItemsAddRequest,
+  SlackbotSkillSetsItemsRemoveRequest,
+  SlackbotSkillSetsLibraryAddRequest,
+  SlackbotSkillSetsLibraryRemoveRequest,
+  SlackbotSkillSetsListRequest,
+  SlackbotSkillSetsUpdateRequest,
   StarsAddRequest,
   StarsListRequest,
   StarsRemoveRequest,
@@ -552,6 +561,15 @@ import type {
   SlackListsItemsCreateResponse,
   SlackListsItemsDeleteMultipleResponse,
   SlackListsUpdateResponse,
+  SlackbotSkillSetsCreateResponse,
+  SlackbotSkillSetsDeleteResponse,
+  SlackbotSkillSetsInfoResponse,
+  SlackbotSkillSetsItemsAddResponse,
+  SlackbotSkillSetsItemsRemoveResponse,
+  SlackbotSkillSetsLibraryAddResponse,
+  SlackbotSkillSetsLibraryRemoveResponse,
+  SlackbotSkillSetsListResponse,
+  SlackbotSkillSetsUpdateResponse,
   AdminAnalyticsGetFileResponse,
   AdminAppsConfigLookupResponse,
   AdminAppsConfigSetResponse,
@@ -1621,6 +1639,33 @@ export class SlackAPIClient {
       info: this.#bindApiCall<SlackListsItemsInfoRequest, SlackListsItemsInfoResponse>(this, "slackLists.items.info"),
       list: this.#bindNoArgAllowedApiCall<SlackListsItemsListRequest, SlackListsItemsListResponse>(this, "slackLists.items.list"),
       update: this.#bindApiCall<SlackListsItemsUpdateRequest, SlackListsItemsUpdateResponse>(this, "slackLists.items.update"),
+    },
+  };
+
+  public readonly slackbot = {
+    skillSets: {
+      create: this.#bindApiCall<SlackbotSkillSetsCreateRequest, SlackbotSkillSetsCreateResponse>(this, "slackbot.skillSets.create"),
+      delete: this.#bindApiCall<SlackbotSkillSetsDeleteRequest, SlackbotSkillSetsDeleteResponse>(this, "slackbot.skillSets.delete"),
+      info: this.#bindApiCall<SlackbotSkillSetsInfoRequest, SlackbotSkillSetsInfoResponse>(this, "slackbot.skillSets.info"),
+      list: this.#bindNoArgAllowedApiCall<SlackbotSkillSetsListRequest, SlackbotSkillSetsListResponse>(this, "slackbot.skillSets.list"),
+      update: this.#bindApiCall<SlackbotSkillSetsUpdateRequest, SlackbotSkillSetsUpdateResponse>(this, "slackbot.skillSets.update"),
+      items: {
+        add: this.#bindApiCall<SlackbotSkillSetsItemsAddRequest, SlackbotSkillSetsItemsAddResponse>(this, "slackbot.skillSets.items.add"),
+        remove: this.#bindApiCall<SlackbotSkillSetsItemsRemoveRequest, SlackbotSkillSetsItemsRemoveResponse>(
+          this,
+          "slackbot.skillSets.items.remove",
+        ),
+      },
+      library: {
+        add: this.#bindApiCall<SlackbotSkillSetsLibraryAddRequest, SlackbotSkillSetsLibraryAddResponse>(
+          this,
+          "slackbot.skillSets.library.add",
+        ),
+        remove: this.#bindApiCall<SlackbotSkillSetsLibraryRemoveRequest, SlackbotSkillSetsLibraryRemoveResponse>(
+          this,
+          "slackbot.skillSets.library.remove",
+        ),
+      },
     },
   };
 

@@ -234,6 +234,15 @@ export type { SlackListsItemsInfoResponse } from "./SlackListsItemsInfoResponse.
 export type { SlackListsItemsListResponse } from "./SlackListsItemsListResponse.ts";
 export type { SlackListsItemsUpdateResponse } from "./SlackListsItemsUpdateResponse.ts";
 export type { SlackListsUpdateResponse } from "./SlackListsUpdateResponse.ts";
+export type { SlackbotSkillSetsCreateResponse } from "./SlackbotSkillSetsCreateResponse.ts";
+export type { SlackbotSkillSetsDeleteResponse } from "./SlackbotSkillSetsDeleteResponse.ts";
+export type { SlackbotSkillSetsInfoResponse } from "./SlackbotSkillSetsInfoResponse.ts";
+export type { SlackbotSkillSetsItemsAddResponse } from "./SlackbotSkillSetsItemsAddResponse.ts";
+export type { SlackbotSkillSetsItemsRemoveResponse } from "./SlackbotSkillSetsItemsRemoveResponse.ts";
+export type { SlackbotSkillSetsLibraryAddResponse } from "./SlackbotSkillSetsLibraryAddResponse.ts";
+export type { SlackbotSkillSetsLibraryRemoveResponse } from "./SlackbotSkillSetsLibraryRemoveResponse.ts";
+export type { SlackbotSkillSetsListResponse } from "./SlackbotSkillSetsListResponse.ts";
+export type { SlackbotSkillSetsUpdateResponse } from "./SlackbotSkillSetsUpdateResponse.ts";
 export type { StarsAddResponse } from "./StarsAddResponse.ts";
 export type { StarsListResponse } from "./StarsListResponse.ts";
 export type { StarsRemoveResponse } from "./StarsRemoveResponse.ts";

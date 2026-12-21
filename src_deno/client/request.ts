@@ -617,10 +617,23 @@ export interface AgentsConversationsContextBarItem {
   url?: string;
   item_type?: string;
 }
+export type AgentsConversationsCodeChannelPRStatus =
+  | "open"
+  | "draft"
+  | "merged"
+  | "closed"
+  | "blocked"
+  | "";
 export interface AgentsConversationsSetPropertiesRequest
   extends SlackAPIRequest {
   channel_id: string;
   code_channel?: {
+    /**
+     * Rollup PR status of the channel. An empty string clears it (it no longer means draft).
+     * Any other value returns `invalid_pr_status`.
+     */
+    pr_status?: AgentsConversationsCodeChannelPRStatus;
+    /** The array you send replaces the whole context bar (up to 5 items are kept). */
     context_bar_items?: AgentsConversationsContextBarItem[];
     summary_message?: { message_ts: string; thread_ts?: string };
   };
@@ -633,18 +646,29 @@ export interface AgentsConversationsSetPropertiesRequest
 }
 export interface AgentsConversationsSetViewRequest extends SlackAPIRequest {
   channel_id: string;
-  /** Defaults to "html". */
-  type?: "html" | "diff" | "block_kit" | "canvas" | "pull_request";
+  /**
+   * Defaults to "html". Required arguments per type: html → `view_key` and one of `content` or `file_id`;
+   * diff → `content`; block_kit → `view_key` and `blocks`; canvas → `canvas_id`; list → `list_id`;
+   * pull_request → `view_key` and `pr_url`.
+   */
+  type?: "html" | "diff" | "block_kit" | "canvas" | "list" | "pull_request";
+  /** For a diff, omit it to write the Code tab diff, or pass one to create a keyed diff with its own tab. */
   view_key?: string;
   content?: string;
+  /** For html views: an HTML file your bot uploaded, used instead of `content`. Can't be combined with `csp`. */
+  file_id?: string;
   blocks?: AnyMessageBlock[];
   canvas_id?: string;
+  /** For list views: a Slack List the agent created or one already shared in the channel. */
+  list_id?: string;
   access_level?: "read" | "write" | "comment";
   agent_content_hash?: string;
   pr_url?: string;
   base_branch?: string;
   head_branch?: string;
   name?: string;
+  /** @deprecated Use `name` instead. */
+  label?: string;
   csp?: { connect_domains?: string[]; resource_domains?: string[] };
 }
 
@@ -714,6 +738,10 @@ export interface AppsUninstallRequest extends SlackAPIRequest {
   client_id: string;
   client_secret: string;
 }
+export interface AppsUserConnectionUpdateRequest extends SlackAPIRequest {
+  user_id?: string;
+  status?: string;
+}
 export interface AppsUserConnectionBulkUpdateRequest extends SlackAPIRequest {
   connected_user_ids?: string[];
   disconnected_user_ids?: string[];
@@ -723,10 +751,6 @@ export interface AppsUserConnectionRequestAuthRequest extends SlackAPIRequest {
   user_id?: string;
   // JSON object (or a serialized string) describing the primary provider
   primary_provider?: Record<string, any> | string;
-}
-export interface AppsUserConnectionUpdateRequest extends SlackAPIRequest {
-  user_id?: string;
-  status?: string;
 }
 
 /*
@@ -1685,6 +1709,48 @@ export interface SlackListsUpdateRequest extends SlackAPIRequest {
   // deno-lint-ignore no-explicit-any
   schema?: any;
   todo_mode?: boolean;
+}
+
+/*
+ * `slackbot.skillSets.*`
+ */
+export interface SlackbotSkillSetsCreateRequest extends SlackAPIRequest {
+  /** 1 to 255 characters. Not unique. */
+  display_name: string;
+  /** Up to 2,000 characters. */
+  description?: string;
+}
+export interface SlackbotSkillSetsDeleteRequest extends SlackAPIRequest {
+  skill_set_id: string;
+}
+export interface SlackbotSkillSetsInfoRequest extends SlackAPIRequest {
+  skill_set_id: string;
+}
+export interface SlackbotSkillSetsListRequest
+  extends SlackAPIRequest, CursorPaginationEnabled {
+  /** Defaults to "library". Keep the same filter while paginating. */
+  filter?: "library" | "owned" | "editable" | "accessible";
+}
+export interface SlackbotSkillSetsUpdateRequest extends SlackAPIRequest {
+  skill_set_id: string;
+  display_name?: string;
+  description?: string;
+}
+export interface SlackbotSkillSetsItemsAddRequest extends SlackAPIRequest {
+  skill_set_id: string;
+  /** 1 to 20 canvas skill IDs. */
+  skill_ids: string[];
+}
+export interface SlackbotSkillSetsItemsRemoveRequest extends SlackAPIRequest {
+  skill_set_id: string;
+  /** 1 to 20 canvas skill IDs. */
+  skill_ids: string[];
+}
+export interface SlackbotSkillSetsLibraryAddRequest extends SlackAPIRequest {
+  skill_set_id: string;
+}
+export interface SlackbotSkillSetsLibraryRemoveRequest extends SlackAPIRequest {
+  skill_set_id: string;
 }
 
 /*
