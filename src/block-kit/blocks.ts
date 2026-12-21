@@ -51,7 +51,8 @@ export type AnyBlockType =
   | "container"
   | "data_table"
   | "layout"
-  | "auth_provider";
+  | "auth_provider"
+  | "question";
 
 export interface Block<T extends AnyBlockType = AnyBlockType> {
   type: T;
@@ -84,7 +85,8 @@ export declare type AnyMessageBlock =
   | DataVisualizationBlock
   | ContainerBlock
   | DataTableBlock
-  | LayoutBlock;
+  | LayoutBlock
+  | QuestionBlock;
 
 export declare type AnyModalBlock =
   | ActionsBlock
@@ -447,5 +449,34 @@ export interface AuthProviderBlock extends Block<"auth_provider"> {
   connected_identity?: PlainTextField;
   connected_context?: PlainTextField;
   accessory?: Overflow;
+  fallback?: FallbackBlock[];
+}
+
+// https://docs.slack.dev/reference/block-kit/blocks/question-block
+export interface QuestionOption {
+  label: string;
+  description?: string;
+  preview?: string;
+}
+export interface Question {
+  question: string;
+  header: string;
+  options: QuestionOption[];
+  multi_select?: boolean;
+}
+export interface QuestionAnswer {
+  question: string;
+  answer: string;
+  header?: string;
+  selected_options?: string[];
+  other_text?: string;
+}
+// Slack sets `submitted`, `answers`, `answered_by` and `fallback`. Send `submitted` and `answers` back unchanged in chat.update.
+export interface QuestionBlock extends Block<"question"> {
+  type: "question";
+  questions: Question[];
+  submitted?: boolean;
+  answers?: QuestionAnswer[];
+  answered_by?: string;
   fallback?: FallbackBlock[];
 }

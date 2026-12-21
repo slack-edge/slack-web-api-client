@@ -17,6 +17,7 @@ import {
   MarkdownBlock,
   MessageInputBlock,
   PlanBlock,
+  QuestionBlock,
   RichTextBlock,
   SectionBlock,
   TableBlock,
@@ -695,6 +696,43 @@ describe("Block Kit types", () => {
     const homeTabBlocks: AnyHomeTabBlock[] = [block];
     assert.equal(homeTabBlocks.length, 1);
     assert.equal(block.is_connected, true);
+  });
+
+  test("parse question blocks", async () => {
+    const block: QuestionBlock = {
+      type: "question",
+      block_id: "deploy_questions",
+      questions: [
+        {
+          question: "Where should I deploy this build?",
+          header: "Environment",
+          options: [
+            { label: "Staging", description: "Deploy to staging first", preview: "slack deploy --env staging" },
+            { label: "Production" },
+          ],
+        },
+        {
+          question: "Which checks should I run?",
+          header: "Checks",
+          multi_select: true,
+          options: [{ label: "Unit tests" }, { label: "Smoke tests" }],
+        },
+      ],
+    };
+    const submitted: QuestionBlock = {
+      ...block,
+      submitted: true,
+      answered_by: "U12345678",
+      answers: [
+        { question: "Where should I deploy this build?", header: "Environment", answer: "Staging", selected_options: ["Staging"] },
+        { question: "Which checks should I run?", header: "Checks", answer: "Other: Lint", other_text: "Lint" },
+      ],
+      fallback: [{ type: "section", text: { type: "mrkdwn", text: "Environment: Staging" } }],
+    };
+    const messageBlocks: AnyMessageBlock[] = [block, submitted];
+    assert.equal(messageBlocks.length, 2);
+    assert.equal(block.questions[1].multi_select, true);
+    assert.equal(submitted.answers?.length, 2);
   });
 
   test("button supports agent prompt and visibility fields", async () => {
