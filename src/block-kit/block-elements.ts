@@ -132,6 +132,11 @@ export interface MultiUsersSelect extends ActionBlockElement<"multi_users_select
 }
 export interface StaticSelect extends ActionBlockElement<"static_select">, Confirmable, Focusable, Placeholdable {
   type: "static_select";
+  /**
+   * Shows a search input that filters the options as the user types. Set it to `true` for long lists:
+   * between January 13 and 20, 2027, Slack stops showing one on menus that omit this field.
+   */
+  show_search_input?: boolean;
   initial_option?: PlainTextOption;
   options?: PlainTextOption[];
   option_groups?: {

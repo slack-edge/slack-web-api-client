@@ -65,6 +65,7 @@ export type AnyManifestEvent = Exclude<
   | "message.groups"
   | "message.im"
   | "message.mpim"
+  | "message.session"
   | "message_metadata_deleted"
   | "message_metadata_posted"
   | "message_metadata_updated"
@@ -97,9 +98,11 @@ export type AnyManifestEvent = Exclude<
   | "url_verification"
   | "user_change"
   | "user_huddle_changed"
+  | "user_profile_changed"
   | "user_resource_denied"
   | "user_resource_granted"
   | "user_resource_removed"
+  | "user_status_changed"
   | "workflow_deleted"
   | "workflow_published"
   | "workflow_step_deleted"
@@ -110,5 +113,5 @@ export type AnyManifestEvent = Exclude<
 
 export type AnyEventType = Exclude<
   AnyManifestEvent,
-  "message.app_home" | "message.channels" | "message.groups" | "message.im" | "message.mpim"
+  "message.app_home" | "message.channels" | "message.groups" | "message.im" | "message.mpim" | "message.session"
 >;
