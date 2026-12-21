@@ -185,6 +185,8 @@ import type {
   DndSetSnoozeRequest,
   DndTeamInfoRequest,
   EmojiListRequest,
+  EntityAcknowledgeCommentActionRequest,
+  EntityPresentCommentsRequest,
   EntityPresentDetailsRequest,
   FileUploadComplete,
   FileUploadV2,
@@ -213,6 +215,7 @@ import type {
   MigrationExchangeRequest,
   OAuthV2AccessRequest,
   OAuthV2ExchangeRequest,
+  OAuthV2UserAccessRequest,
   OpenIDConnectTokenRequest,
   OpenIDConnectUserInfoRequest,
   PinsAddRequest,
@@ -255,6 +258,9 @@ import type {
   TeamIntegrationLogsRequest,
   TeamPreferencesListRequest,
   TeamProfileGetRequest,
+  TodosCreateRequest,
+  TodosListRequest,
+  TodosUpdateRequest,
   ToolingTokensRotateRequest,
   UsergroupsCreateRequest,
   UsergroupsDisableRequest,
@@ -447,6 +453,7 @@ import type {
   MigrationExchangeResponse,
   OAuthV2AccessResponse,
   OAuthV2ExchangeResponse,
+  OAuthV2UserAccessResponse,
   OpenIDConnectTokenResponse,
   OpenIDConnectUserInfoResponse,
   PinsAddResponse,
@@ -539,6 +546,8 @@ import type {
   ChatAppendStreamResponse,
   ChatStartStreamResponse,
   ChatStopStreamResponse,
+  EntityAcknowledgeCommentActionResponse,
+  EntityPresentCommentsResponse,
   EntityPresentDetailsResponse,
   SlackListsAccessDeleteResponse,
   SlackListsAccessSetResponse,
@@ -595,6 +604,7 @@ import type { AgentsConversationsSetCommandsResponse } from "./custom-response/A
 import type { AgentsConversationsSetPropertiesResponse } from "./custom-response/AgentsConversationsSetPropertiesResponse";
 import type { AgentsConversationsSetViewResponse } from "./custom-response/AgentsConversationsSetViewResponse";
 import type { BlocksValidateResponse } from "./custom-response/BlocksValidateResponse";
+import type { TodosCreateResponse, TodosListResponse, TodosUpdateResponse } from "./custom-response/TodosResponse";
 import type { AgentsSessionsRenameResponse } from "./custom-response/AgentsSessionsRenameResponse";
 import type { AgentsSessionsSetStatusResponse } from "./custom-response/AgentsSessionsSetStatusResponse";
 import type { FilesUploadV2Response } from "./custom-response/FilesUploadV2Response";
@@ -1487,6 +1497,11 @@ export class SlackAPIClient {
   };
 
   public readonly entity = {
+    acknowledgeCommentAction: this.#bindApiCall<EntityAcknowledgeCommentActionRequest, EntityAcknowledgeCommentActionResponse>(
+      this,
+      "entity.acknowledgeCommentAction",
+    ),
+    presentComments: this.#bindApiCall<EntityPresentCommentsRequest, EntityPresentCommentsResponse>(this, "entity.presentComments"),
     presentDetails: this.#bindApiCall<EntityPresentDetailsRequest, EntityPresentDetailsResponse>(this, "entity.presentDetails"),
   };
 
@@ -1563,6 +1578,9 @@ export class SlackAPIClient {
     v2: {
       access: this.#bindApiCall<OAuthV2AccessRequest, OAuthV2AccessResponse>(this, "oauth.v2.access"),
       exchange: this.#bindApiCall<OAuthV2ExchangeRequest, OAuthV2ExchangeResponse>(this, "oauth.v2.exchange"),
+      user: {
+        access: this.#bindApiCall<OAuthV2UserAccessRequest, OAuthV2UserAccessResponse>(this, "oauth.v2.user.access"),
+      },
     },
   };
 
@@ -1651,6 +1669,12 @@ export class SlackAPIClient {
         "team.externalTeams.disconnect",
       ),
     },
+  };
+
+  public readonly todos = {
+    create: this.#bindApiCall<TodosCreateRequest, TodosCreateResponse>(this, "todos.create"),
+    list: this.#bindNoArgAllowedApiCall<TodosListRequest, TodosListResponse>(this, "todos.list"),
+    update: this.#bindApiCall<TodosUpdateRequest, TodosUpdateResponse>(this, "todos.update"),
   };
 
   public readonly tooling = {

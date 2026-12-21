@@ -2,7 +2,14 @@ import type { EventTriggerSettings, ScheduleTriggerSettings, WebhookTriggerSetti
 import type { AnyMessageBlock } from "../block-kit/blocks";
 import type { LinkUnfurls } from "../block-kit/link-unfurls";
 import type { MessageAttachment } from "../block-kit/message-attachment";
-import type { EntityMetadata, MessageMetadata } from "../block-kit/message-metadata";
+import type {
+  EntityActionButton,
+  EntityMetadata,
+  EntityUserField,
+  EntityUserIDField,
+  MessageMetadata,
+} from "../block-kit/message-metadata";
+import type { RichTextBlock } from "../block-kit/rich-text-block";
 import type { ModalView, HomeTabView } from "../block-kit/views";
 import type { ManifestParams } from "../manifest/manifest-params";
 
@@ -760,11 +767,14 @@ export interface BlocksValidateRequest extends SlackAPIRequest {
 export interface BookmarksAddRequest extends SlackAPIRequest {
   channel_id: string;
   title: string;
+  /** `link`, or `local_folder` to create a folder (omit `link` for a folder). */
   type: string;
   emoji?: string;
   entity_id?: string;
   link?: string;
+  /** The ID of a `local_folder` bookmark to add this link to. */
   parent_id?: string;
+  access_level?: "read" | "write";
 }
 
 export interface BookmarksEditRequest extends SlackAPIRequest {
@@ -777,6 +787,8 @@ export interface BookmarksEditRequest extends SlackAPIRequest {
 
 export interface BookmarksListRequest extends SlackAPIRequest {
   channel_id: string;
+  /** Set to true to include `local_folder` bookmarks in the results. */
+  include_folders?: boolean;
 }
 
 export interface BookmarksRemoveRequest extends SlackAPIRequest {
@@ -1219,6 +1231,67 @@ export interface EntityPresentDetailsRequest extends SlackAPIRequest {
   user_auth_url?: string;
 }
 
+/** The error object accepted by `entity.presentDetails` / `entity.presentComments`. */
+export interface EntityPresentError {
+  status: string;
+  custom_title?: string;
+  custom_message?: string;
+  message_format?: "markdown" | string;
+  actions?: EntityActionButton[];
+}
+
+/**
+ * A comment on a work object, shown in the comments tab of its flexpane.
+ * @see https://docs.slack.dev/messaging/work-objects-comments#entity-present-comments-method
+ */
+export interface EntityComment {
+  /** The comment content. Provide one of `blocks` or `value`. */
+  comment?: {
+    blocks?: RichTextBlock;
+    format?: "markdown";
+    value?: string;
+  };
+  /** A unique ID sourced from your app. Used when editing a comment. */
+  id?: string;
+  sender?: EntityUserIDField | EntityUserField;
+  /** Epoch timestamp in seconds. */
+  timestamp?: number;
+  can_delete?: boolean;
+  can_edit?: boolean;
+  can_reply?: boolean;
+  cursor?: string;
+  last_edit_ts?: number;
+  latest_reply_ts?: number;
+  reply_count?: number;
+  /** Up to two users who have replied to this comment thread. */
+  reply_users?: (EntityUserIDField | EntityUserField)[];
+  /** The `id` of the parent comment. If present, this comment is a threaded reply. */
+  thread_root_id?: string;
+  url?: string;
+}
+
+// entity.presentComments
+export interface EntityPresentCommentsRequest extends SlackAPIRequest {
+  /** Up to 100 comments. */
+  comments: EntityComment[];
+  trigger_id: string;
+  cursor?: string;
+  can_post_comment?: boolean;
+  delete_action_id?: string;
+  user_auth_required?: boolean;
+  user_auth_url?: string;
+  error?: EntityPresentError;
+}
+
+// entity.acknowledgeCommentAction
+export interface EntityAcknowledgeCommentActionRequest extends SlackAPIRequest {
+  trigger_id: string;
+  /** The persisted comment. Required for edit and post actions. */
+  comment?: EntityComment;
+  /** When present, signals that the mutation could not be completed. */
+  error?: string;
+}
+
 /*
  * `files.*`
  */
@@ -1424,6 +1497,19 @@ export interface OAuthV2AccessRequest extends SlackAPIRequest {
 export interface OAuthV2ExchangeRequest extends SlackAPIRequest {
   client_id: string;
   client_secret: string;
+}
+/** User-scopes-only OAuth flow (e.g. MCP clients). */
+export interface OAuthV2UserAccessRequest extends SlackAPIRequest {
+  client_id?: string;
+  client_secret?: string;
+  code?: string;
+  /** Used for PKCE. */
+  code_verifier?: string;
+  redirect_uri?: string;
+  grant_type?: string;
+  refresh_token?: string;
+  /** Identity assertion JWT authorization grant. */
+  assertion?: string;
 }
 
 /*
@@ -1653,6 +1739,35 @@ export interface TeamExternalTeamsDisconnectRequest extends SlackAPIRequest {
 
 export interface ToolingTokensRotateRequest extends SlackAPIRequest {
   refresh_token: string;
+}
+
+/*
+ * `todos.*` (user token only; todos:read / todos:write)
+ */
+export interface TodosCreateRequest extends SlackAPIRequest {
+  /** 1-500 chars. Required for a free-text to-do; ignored for a message-sourced to-do. */
+  title?: string;
+  /** Unix timestamp in seconds. */
+  date_due?: number;
+  /** Pass together with `message_ts` to create a to-do from a message. */
+  channel_id?: string;
+  message_ts?: string;
+}
+export interface TodosUpdateRequest extends SlackAPIRequest {
+  todo_id: string;
+  /** `snoozed` also requires `date_snoozed_until`; `pending` un-completes or wakes a to-do. */
+  status?: "pending" | "completed" | "snoozed";
+  /** Only to-dos with `source_type: "manual"` can be retitled. */
+  title?: string;
+  /** Unix timestamp in seconds. Pass 0 to clear the due date. */
+  date_due?: number;
+  /** Unix timestamp in seconds for when a snoozed to-do resurfaces. */
+  date_snoozed_until?: number;
+}
+export interface TodosListRequest extends SlackAPIRequest, CursorPaginationEnabled {
+  status?: "pending" | "completed" | "snoozed" | "all";
+  sort_by?: "date_due" | "date_created";
+  sort_direction?: "asc" | "desc";
 }
 
 /*
