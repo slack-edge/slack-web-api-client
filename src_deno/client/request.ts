@@ -57,10 +57,58 @@ export interface AdminAnalyticsGetFileRequest extends SlackAPIRequest {
   date?: string;
   metadata_only?: boolean;
 }
+export type AdminAnalyticsMemberType =
+  | "regular_members"
+  | "single_channel_guests"
+  | "multi_channel_guests"
+  | "frontline_members"
+  | "org_owners"
+  | "org_admins"
+  | "workspace_owners"
+  | "workspace_admins"
+  | "invited";
+export interface AdminAnalyticsMembersActivityRequest
+  extends SlackAPIRequest, CursorPaginationEnabled {
+  date?: string; // YYYY-MM-DD in UTC
+  team_id?: string;
+  member_types?: AdminAnalyticsMemberType[];
+  user_ids?: string[]; // up to 500
+}
+export interface AdminAnalyticsMembersMetadataRequest
+  extends SlackAPIRequest, CursorPaginationEnabled {
+  include_deactivated_since?: string; // YYYY-MM-DD in UTC
+  team_id?: string;
+  member_types?: AdminAnalyticsMemberType[];
+  query?: string;
+}
+export interface AdminAnalyticsMessagesActivityRequest
+  extends SlackAPIRequest, CursorPaginationEnabled {
+  channel: string;
+  oldest_ts?: string;
+  latest_ts?: string;
+}
+export interface AdminAnalyticsMessagesMetadataRequest extends SlackAPIRequest {
+  channel: string;
+  oldest_ts?: string;
+  latest_ts?: string;
+  cursor?: string; // this method doesn't have `limit`
+}
+export interface AdminAnalyticsSlackbotSkillsRequest
+  extends SlackAPIRequest, CursorPaginationEnabled {
+  date?: string; // YYYY-MM-DD in UTC
+}
+export interface AdminAnalyticsSlackbotToolsRequest
+  extends SlackAPIRequest, CursorPaginationEnabled {
+  date?: string; // YYYY-MM-DD in UTC
+}
 export interface AdminAppsApproveRequest extends SlackAPIRequest {
   app_id?: string;
   request_id?: string;
   team_id?: string;
+  /** Pre-approves future child app installs from this manager app. */
+  allow_child_auto_install?: boolean;
+  user_scopes?: string;
+  bot_scopes?: string;
 }
 export interface AdminAppsApprovedListRequest
   extends SlackAPIRequest, CursorPaginationEnabled {
@@ -80,6 +128,8 @@ export interface AdminAppsRequestsCancelRequest extends SlackAPIRequest {
 export interface AdminAppsRequestsListRequest
   extends SlackAPIRequest, CursorPaginationEnabled {
   team_id?: string;
+  /** Include requests for certified apps. */
+  certified?: boolean;
 }
 export interface AdminAppsRestrictRequest extends SlackAPIRequest {
   app_id?: string;
@@ -110,8 +160,14 @@ export interface AdminAppsActivitiesListRequest
   team_id?: string;
   trace_id?: string;
 }
+export type AdminAppsRichLinkPreviewType =
+  | "all_details"
+  | "limited_details"
+  | "no_preview"
+  | "default_to_global_setting";
 export interface AdminAppsConfigLookupRequest extends SlackAPIRequest {
-  app_ids: string[];
+  app_ids?: string[];
+  rich_link_preview_types?: AdminAppsRichLinkPreviewType[];
 }
 export interface AdminAppsConfigSetRequest extends SlackAPIRequest {
   app_id: string;
@@ -120,6 +176,44 @@ export interface AdminAppsConfigSetRequest extends SlackAPIRequest {
     emails?: string[];
   };
   workflow_auth_strategy?: "builder_choice" | "end_user_only";
+  rich_link_preview_type?: AdminAppsRichLinkPreviewType;
+}
+export interface AdminAppsPermissionsAddRequest extends SlackAPIRequest {
+  app_id: string;
+  user_ids?: string[];
+  usergroup_ids?: string[];
+  channel_ids?: string[];
+}
+export interface AdminAppsPermissionsListRequest extends SlackAPIRequest {
+  app_id: string;
+}
+export interface AdminAppsPermissionsRemoveRequest extends SlackAPIRequest {
+  app_id: string;
+  user_ids?: string[];
+  usergroup_ids?: string[];
+  channel_ids?: string[];
+}
+export interface AdminAppsPermissionsSetRequest extends SlackAPIRequest {
+  app_id: string;
+  permission_type:
+    | "everyone"
+    | "named_entities"
+    | "named_entities_exclude"
+    | "no_one";
+  user_ids?: string[];
+  usergroup_ids?: string[];
+  channel_restriction_mode?:
+    | "all_channels"
+    | "specific_channels"
+    | "all_channels_except";
+  channel_ids?: string[];
+}
+export interface AdminAuditAnomalyAllowGetItemRequest extends SlackAPIRequest {}
+/** Overwrites the whole allow list, so include the existing entries you want to keep. */
+export interface AdminAuditAnomalyAllowUpdateItemRequest
+  extends SlackAPIRequest {
+  trusted_cidr?: string[];
+  trusted_asns?: number[];
 }
 export interface AdminAuthPolicyAssignEntitiesRequest extends SlackAPIRequest {
   entity_ids: string[];
@@ -177,6 +271,8 @@ export interface AdminConversationsBulkMoveRequest extends SlackAPIRequest {
 export interface AdminConversationsConvertToPrivateRequest
   extends SlackAPIRequest {
   channel_id: string;
+  /** Name of the private channel to create. Only used when converting a multi-person DM. */
+  name?: string;
 }
 export interface AdminConversationsConvertToPublicRequest
   extends SlackAPIRequest {
@@ -261,6 +357,10 @@ export interface AdminConversationsSearchRequest
   sort?: "relevant" | "name" | "member_count" | "created";
   sort_dir?: "asc" | "desc";
   team_ids?: string[];
+  /** Encoded team IDs of the external organizations to search through. */
+  connected_team_ids?: string[];
+  /** Return only `total_count`, without channel data. */
+  total_count_only?: boolean;
 }
 export interface AdminConversationsSetConversationPrefsRequest
   extends SlackAPIRequest {
@@ -278,6 +378,21 @@ export interface AdminConversationsSetTeamsRequest extends SlackAPIRequest {
   team_id?: string;
   target_team_ids?: string[];
   org_channel?: boolean;
+}
+export interface AdminConversationsBulkSetExcludeFromSlackAiRequest
+  extends SlackAPIRequest {
+  channel_ids: string[]; // up to 100
+  exclude: boolean;
+}
+export interface AdminConversationsBulkSetPropertiesRequest
+  extends SlackAPIRequest {
+  channel_ids: string[]; // up to 100
+  /** Only one property can be updated at a time. */
+  property: { exclude_from_slack_ai: boolean } | string;
+}
+export interface AdminConversationsKickRequest extends SlackAPIRequest {
+  channel_id: string;
+  user_ids: string[]; // up to 100
 }
 export interface AdminConversationsUnarchiveRequest extends SlackAPIRequest {
   channel_id: string;
@@ -303,6 +418,7 @@ export interface AdminFunctionsListRequest
   extends SlackAPIRequest, CursorPaginationEnabled {
   app_ids: string[];
   team_id?: string;
+  include_non_distributed_functions?: boolean;
 }
 export interface AdminFunctionsPermissionsLookupRequest
   extends SlackAPIRequest {
@@ -410,6 +526,49 @@ export interface AdminUsergroupsRemoveChannelsRequest extends SlackAPIRequest {
   usergroup_id: string;
   channel_ids: string | string[];
 }
+export interface AdminUsergroupsAddUsersRequest extends SlackAPIRequest {
+  id: string;
+  users: string | string[];
+}
+export interface AdminUsergroupsCreateRequest extends SlackAPIRequest {
+  name: string;
+  handle?: string;
+  purpose?: string;
+  is_visible?: boolean;
+}
+export interface AdminUsergroupsFetchRequest extends SlackAPIRequest {
+  id: string;
+}
+export interface AdminUsergroupsRemoveTeamsRequest extends SlackAPIRequest {
+  usergroup_id: string;
+  team_ids: string | string[];
+}
+export interface AdminUsergroupsRemoveUsersRequest extends SlackAPIRequest {
+  id: string;
+  users: string | string[];
+}
+export interface AdminUsergroupsUpdateRequest extends SlackAPIRequest {
+  id: string;
+  name?: string;
+  handle?: string;
+  description?: string;
+  is_visible?: boolean;
+}
+export interface AdminUsergroupsUploadUsersRequest extends SlackAPIRequest {
+  id: string;
+  file?: Blob | ArrayBuffer; // CSV in the format `member id, email`
+}
+export interface AdminUsersAccessPauseRequest extends SlackAPIRequest {
+  user_ids: string[]; // frontline members, up to 1000
+  reason?: string;
+}
+export interface AdminUsersAccessResumeRequest extends SlackAPIRequest {
+  user_ids: string[]; // frontline members, up to 1000
+  reason?: string;
+}
+export interface AdminUsersDeactivateRequest extends SlackAPIRequest {
+  user_id: string;
+}
 export interface AdminUsersAssignRequest extends SlackAPIRequest {
   team_id: string;
   user_id: string;
@@ -437,6 +596,10 @@ export interface AdminUsersListRequest
   team_id: string;
   include_deactivated_user_workspaces?: boolean;
   is_active?: boolean;
+  /** Cannot be combined with `include_admins` or `include_owners`. */
+  only_guests?: boolean;
+  include_admins?: boolean;
+  include_owners?: boolean;
 }
 export interface AdminUsersRemoveRequest extends SlackAPIRequest {
   team_id: string;
@@ -475,8 +638,11 @@ export interface AdminUsersSessionResetBulkRequest extends SlackAPIRequest {
   web_only?: boolean;
 }
 export interface AdminUsersSessionInvalidateRequest extends SlackAPIRequest {
+  /** Slack requires this. It is optional here only so that existing callers keep compiling. */
+  user_id?: string;
   session_id: string;
-  team_id: string;
+  /** @deprecated Slack no longer documents this argument. Use `user_id` instead. */
+  team_id?: string;
 }
 export interface AdminUsersSessionGetSettingsRequest extends SlackAPIRequest {
   user_ids: string[];
@@ -520,6 +686,11 @@ export interface AdminWorkflowsSearchRequest
   sort?: string;
   sort_dir?: string;
   source?: string;
+  is_sales_elevate?: boolean;
+  trigger_type_id?: string;
+  publish_status?: "all" | "published" | "unpublished";
+  /** Only include workflows that use all of these step functions. */
+  step_function_ids?: string[];
 }
 export interface AdminWorkflowsUnpublishRequest extends SlackAPIRequest {
   workflow_ids: string[];
@@ -620,6 +791,8 @@ export interface AgentsConversationsContextBarItem {
 export interface AgentsConversationsSetPropertiesRequest
   extends SlackAPIRequest {
   channel_id: string;
+  title?: string;
+  status?: AgentSessionStatus;
   code_channel?: {
     context_bar_items?: AgentsConversationsContextBarItem[];
     summary_message?: { message_ts: string; thread_ts?: string };
@@ -694,6 +867,8 @@ export interface AppsEventAuthorizationsListRequest
 
 export interface AppsManifestCreateRequest extends SlackAPIRequest {
   manifest: ManifestParams | string;
+  /** The workspace to create the app on, when called with an org-level token. */
+  team_id?: string;
 }
 export interface AppsManifestDeleteRequest extends SlackAPIRequest {
   app_id: string;
@@ -714,6 +889,10 @@ export interface AppsUninstallRequest extends SlackAPIRequest {
   client_id: string;
   client_secret: string;
 }
+export interface AppsUserConnectionUpdateRequest extends SlackAPIRequest {
+  user_id?: string;
+  status?: string;
+}
 export interface AppsUserConnectionBulkUpdateRequest extends SlackAPIRequest {
   connected_user_ids?: string[];
   disconnected_user_ids?: string[];
@@ -723,10 +902,6 @@ export interface AppsUserConnectionRequestAuthRequest extends SlackAPIRequest {
   user_id?: string;
   // JSON object (or a serialized string) describing the primary provider
   primary_provider?: Record<string, any> | string;
-}
-export interface AppsUserConnectionUpdateRequest extends SlackAPIRequest {
-  user_id?: string;
-  status?: string;
 }
 
 /*
@@ -987,6 +1162,8 @@ export interface ChatPostMessageRequest extends SlackAPIRequest {
   reply_broadcast?: boolean; // if specified, thread_ts must be set
   unfurl_links?: boolean;
   unfurl_media?: boolean;
+  unfurl_app_links?: boolean; // if omitted, app links follow unfurl_links
+  current_draft_last_updated_ts?: string;
 
   // with chat:write.customize
   icon_emoji?: string;
@@ -1254,6 +1431,8 @@ export interface ConversationsRequestSharedInviteApproveRequest
     text: string;
     is_override: boolean;
   };
+  /** The channel to invite the external user to, instead of the one on the requested invite. */
+  channel_id?: string;
 }
 export interface ConversationsRequestSharedInviteDenyRequest
   extends SlackAPIRequest {
@@ -1366,6 +1545,10 @@ export interface FileUploadV2Share {
   channel_id?: string;
   thread_ts?: string; // if specified, `channel_id` must be set
   initial_comment?: string; // if specified, `channel_id` must be set
+  // with chat:write.customize
+  username?: string;
+  icon_url?: string;
+  icon_emoji?: string; // overrides icon_url
 }
 export interface FilesUploadV2Request1
   extends SlackAPIRequest, FileUploadV2, FileUploadV2Share {}
@@ -1396,6 +1579,10 @@ export interface FilesCompleteUploadExternalRequest extends SlackAPIRequest {
   channel_id?: string; // if omitted, file will be private
   initial_comment?: string;
   thread_ts?: string;
+  // with chat:write.customize
+  username?: string;
+  icon_url?: string;
+  icon_emoji?: string; // overrides icon_url
 }
 export interface FileUploadComplete {
   id: string; // file id
@@ -1495,6 +1682,13 @@ export interface FunctionsDistributionsPermissionsSetRequest
 // Identify the workflow by workflow_id, or by workflow + workflow_app_id
 export interface FunctionsWorkflowsStepsListRequest extends SlackAPIRequest {
   function_id: string;
+  workflow_id?: string;
+  workflow?: string;
+  workflow_app_id?: string;
+}
+export interface FunctionsWorkflowsStepsResponsesExportRequest
+  extends SlackAPIRequest {
+  step_id: string;
   workflow_id?: string;
   workflow?: string;
   workflow_app_id?: string;
@@ -1642,10 +1836,18 @@ export interface SlackListsCreateRequest extends SlackAPIRequest {
 export interface SlackListsDownloadGetRequest extends SlackAPIRequest {
   list_id: string;
   job_id: string;
+  // These must match the values passed to slackLists.download.start
+  format?: "csv" | "json"; // default: csv
+  include_threads?: boolean; // only applies when format is json
+  include_attachments?: boolean; // only applies when format is json
+  include_archived?: boolean;
 }
 export interface SlackListsDownloadStartRequest extends SlackAPIRequest {
   list_id: string;
   include_archived?: boolean;
+  format?: "csv" | "json"; // default: csv
+  include_threads?: boolean; // only applies when format is json
+  include_attachments?: boolean; // only applies when format is json
 }
 export interface SlackListsItemsCreateRequest extends SlackAPIRequest {
   list_id: string;
@@ -1672,6 +1874,8 @@ export interface SlackListsItemsListRequest extends SlackAPIRequest {
   limit?: number;
   cursor?: string;
   archived?: boolean;
+  /** Return only the items this view shows, in its order. Cannot be combined with `archived`. */
+  view_id?: string;
 }
 export interface SlackListsItemsUpdateRequest extends SlackAPIRequest {
   list_id: string;
@@ -1739,6 +1943,7 @@ export interface TeamIntegrationLogsRequest extends SlackAPIRequest {
 }
 export interface TeamProfileGetRequest extends SlackAPIRequest {
   visibility?: "all" | "visible" | "hidden";
+  /** @deprecated Slack does not document this argument. */
   team_id?: string;
 }
 export type TeamPreferencesListRequest = SlackAPIRequest;
@@ -1754,6 +1959,7 @@ export interface TeamExternalTeamsListRequest extends SlackAPIRequest {
   sort_direction?: "asc" | "desc";
   sort_field?: "team_name" | "last_active_timestamp" | "connection_status";
   workspace_filter?: string[];
+  cursor?: string;
 }
 
 export interface TeamExternalTeamsDisconnectRequest extends SlackAPIRequest {
@@ -1773,6 +1979,10 @@ export interface UsergroupsCreateRequest extends SlackAPIRequest {
   description?: string;
   handle?: string;
   include_count?: boolean;
+  /** Channels that group members can be custom-added to. */
+  additional_channels?: string | string[];
+  /** Show this group as a sidebar section for its members. Only relevant if it has default channels. */
+  enable_section?: boolean;
 }
 export interface UsergroupsDisableRequest extends SlackAPIRequest {
   usergroup: string;
@@ -1794,6 +2004,10 @@ export interface UsergroupsUpdateRequest extends SlackAPIRequest {
   handle?: string;
   include_count?: boolean;
   name?: string;
+  /** Channels that group members can be custom-added to. */
+  additional_channels?: string | string[];
+  /** Show this group as a sidebar section for its members. Only relevant if it has default channels. */
+  enable_section?: boolean;
 }
 export interface UsergroupsUsersListRequest extends SlackAPIRequest {
   usergroup: string;
@@ -1803,6 +2017,8 @@ export interface UsergroupsUsersUpdateRequest extends SlackAPIRequest {
   usergroup: string;
   users: string | string[];
   include_count?: boolean;
+  additional_channels?: string | string[];
+  is_shared?: boolean;
 }
 
 /*
@@ -1814,6 +2030,7 @@ export interface UsersConversationsRequest
   types?: ("public_channel" | "private_channel" | "mpim" | "im")[];
   user?: string;
   team_id?: string;
+  exclude_muted?: boolean;
 }
 export type UsersDeletePhotoRequest = SlackAPIRequest;
 export interface UsersGetPresenceRequest extends SlackAPIRequest {
@@ -1948,6 +2165,35 @@ export interface WorkflowsTriggersListRequest
   extends SlackAPIRequest, CursorPaginationEnabled {
   is_owner?: boolean;
   is_published?: boolean;
+}
+export interface WorkflowsTriggersPermissionsAddRequest
+  extends SlackAPIRequest {
+  trigger_id: string;
+  user_ids?: string[];
+  channel_ids?: string[];
+  team_ids?: string[];
+  org_ids?: string[];
+}
+export interface WorkflowsTriggersPermissionsListRequest
+  extends SlackAPIRequest {
+  trigger_id: string;
+}
+export interface WorkflowsTriggersPermissionsRemoveRequest
+  extends SlackAPIRequest {
+  trigger_id: string;
+  user_ids?: string[];
+  channel_ids?: string[];
+  team_ids?: string[];
+  org_ids?: string[];
+}
+export interface WorkflowsTriggersPermissionsSetRequest
+  extends SlackAPIRequest {
+  trigger_id: string;
+  permission_type: "everyone" | "app_collaborators" | "named_entities";
+  user_ids?: string[];
+  channel_ids?: string[];
+  team_ids?: string[];
+  org_ids?: string[];
 }
 export interface WorkflowsFeaturedAddRequest extends SlackAPIRequest {
   channel_id: string;

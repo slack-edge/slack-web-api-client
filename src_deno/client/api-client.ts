@@ -1,17 +1,29 @@
 import { SlackAPIConnectionError, SlackAPIError } from "../errors.ts";
 import type {
   AdminAnalyticsGetFileRequest,
+  AdminAnalyticsMembersActivityRequest,
+  AdminAnalyticsMembersMetadataRequest,
+  AdminAnalyticsMessagesActivityRequest,
+  AdminAnalyticsMessagesMetadataRequest,
+  AdminAnalyticsSlackbotSkillsRequest,
+  AdminAnalyticsSlackbotToolsRequest,
   AdminAppsActivitiesListRequest,
   AdminAppsApprovedListRequest,
   AdminAppsApproveRequest,
   AdminAppsClearResolutionRequest,
   AdminAppsConfigLookupRequest,
   AdminAppsConfigSetRequest,
+  AdminAppsPermissionsAddRequest,
+  AdminAppsPermissionsListRequest,
+  AdminAppsPermissionsRemoveRequest,
+  AdminAppsPermissionsSetRequest,
   AdminAppsRequestsCancelRequest,
   AdminAppsRequestsListRequest,
   AdminAppsRestrictedListRequest,
   AdminAppsRestrictRequest,
   AdminAppsUninstallRequest,
+  AdminAuditAnomalyAllowGetItemRequest,
+  AdminAuditAnomalyAllowUpdateItemRequest,
   AdminAuthPolicyAssignEntitiesRequest,
   AdminAuthPolicyGetEntitiesRequest,
   AdminAuthPolicyRemoveEntitiesRequest,
@@ -23,6 +35,8 @@ import type {
   AdminConversationsBulkArchiveRequest,
   AdminConversationsBulkDeleteRequest,
   AdminConversationsBulkMoveRequest,
+  AdminConversationsBulkSetExcludeFromSlackAiRequest,
+  AdminConversationsBulkSetPropertiesRequest,
   AdminConversationsConvertToPrivateRequest,
   AdminConversationsConvertToPublicRequest,
   AdminConversationsCreateRequest,
@@ -33,6 +47,7 @@ import type {
   AdminConversationsGetCustomRetentionRequest,
   AdminConversationsGetTeamsRequest,
   AdminConversationsInviteRequest,
+  AdminConversationsKickRequest,
   AdminConversationsLookupRequest,
   AdminConversationsRemoveCustomRetentionRequest,
   AdminConversationsRenameRequest,
@@ -72,9 +87,19 @@ import type {
   AdminTeamsSettingsSetNameRequest,
   AdminUsergroupsAddChannelsRequest,
   AdminUsergroupsAddTeamsRequest,
+  AdminUsergroupsAddUsersRequest,
+  AdminUsergroupsCreateRequest,
+  AdminUsergroupsFetchRequest,
   AdminUsergroupsListChannelsRequest,
   AdminUsergroupsRemoveChannelsRequest,
+  AdminUsergroupsRemoveTeamsRequest,
+  AdminUsergroupsRemoveUsersRequest,
+  AdminUsergroupsUpdateRequest,
+  AdminUsergroupsUploadUsersRequest,
+  AdminUsersAccessPauseRequest,
+  AdminUsersAccessResumeRequest,
   AdminUsersAssignRequest,
+  AdminUsersDeactivateRequest,
   AdminUsersGetExpirationRequest,
   AdminUsersInviteRequest,
   AdminUsersListRequest,
@@ -222,6 +247,7 @@ import type {
   FunctionsDistributionsPermissionsRemoveRequest,
   FunctionsDistributionsPermissionsSetRequest,
   FunctionsWorkflowsStepsListRequest,
+  FunctionsWorkflowsStepsResponsesExportRequest,
   MigrationExchangeRequest,
   OAuthV2AccessRequest,
   OAuthV2ExchangeRequest,
@@ -298,21 +324,37 @@ import type {
   WorkflowsTriggersCreateRequest,
   WorkflowsTriggersDeleteRequest,
   WorkflowsTriggersListRequest,
+  WorkflowsTriggersPermissionsAddRequest,
+  WorkflowsTriggersPermissionsListRequest,
+  WorkflowsTriggersPermissionsRemoveRequest,
+  WorkflowsTriggersPermissionsSetRequest,
   WorkflowsTriggersUpdateRequest,
 } from "./request.ts";
 import type {
   AdminAnalyticsGetFileResponse,
+  AdminAnalyticsMembersActivityResponse,
+  AdminAnalyticsMembersMetadataResponse,
+  AdminAnalyticsMessagesActivityResponse,
+  AdminAnalyticsMessagesMetadataResponse,
+  AdminAnalyticsSlackbotSkillsResponse,
+  AdminAnalyticsSlackbotToolsResponse,
   AdminAppsActivitiesListResponse,
   AdminAppsApprovedListResponse,
   AdminAppsApproveResponse,
   AdminAppsClearResolutionResponse,
   AdminAppsConfigLookupResponse,
   AdminAppsConfigSetResponse,
+  AdminAppsPermissionsAddResponse,
+  AdminAppsPermissionsListResponse,
+  AdminAppsPermissionsRemoveResponse,
+  AdminAppsPermissionsSetResponse,
   AdminAppsRequestsCancelResponse,
   AdminAppsRequestsListResponse,
   AdminAppsRestrictedListResponse,
   AdminAppsRestrictResponse,
   AdminAppsUninstallResponse,
+  AdminAuditAnomalyAllowGetItemResponse,
+  AdminAuditAnomalyAllowUpdateItemResponse,
   AdminAuthPolicyAssignEntitiesResponse,
   AdminAuthPolicyGetEntitiesResponse,
   AdminAuthPolicyRemoveEntitiesResponse,
@@ -324,6 +366,8 @@ import type {
   AdminConversationsBulkArchiveResponse,
   AdminConversationsBulkDeleteResponse,
   AdminConversationsBulkMoveResponse,
+  AdminConversationsBulkSetExcludeFromSlackAiResponse,
+  AdminConversationsBulkSetPropertiesResponse,
   AdminConversationsConvertToPrivateResponse,
   AdminConversationsConvertToPublicResponse,
   AdminConversationsCreateResponse,
@@ -334,6 +378,7 @@ import type {
   AdminConversationsGetCustomRetentionResponse,
   AdminConversationsGetTeamsResponse,
   AdminConversationsInviteResponse,
+  AdminConversationsKickResponse,
   AdminConversationsLookupResponse,
   AdminConversationsRemoveCustomRetentionResponse,
   AdminConversationsRenameResponse,
@@ -373,9 +418,19 @@ import type {
   AdminTeamsSettingsSetNameResponse,
   AdminUsergroupsAddChannelsResponse,
   AdminUsergroupsAddTeamsResponse,
+  AdminUsergroupsAddUsersResponse,
+  AdminUsergroupsCreateResponse,
+  AdminUsergroupsFetchResponse,
   AdminUsergroupsListChannelsResponse,
   AdminUsergroupsRemoveChannelsResponse,
+  AdminUsergroupsRemoveTeamsResponse,
+  AdminUsergroupsRemoveUsersResponse,
+  AdminUsergroupsUpdateResponse,
+  AdminUsergroupsUploadUsersResponse,
+  AdminUsersAccessPauseResponse,
+  AdminUsersAccessResumeResponse,
   AdminUsersAssignResponse,
+  AdminUsersDeactivateResponse,
   AdminUsersGetExpirationResponse,
   AdminUsersInviteResponse,
   AdminUsersListResponse,
@@ -496,6 +551,7 @@ import type {
   FilesUploadResponse,
   FunctionsCompleteErrorResponse,
   FunctionsCompleteSuccessResponse,
+  FunctionsWorkflowsStepsResponsesExportResponse,
   MigrationExchangeResponse,
   OAuthV2AccessResponse,
   OAuthV2ExchangeResponse,
@@ -606,6 +662,10 @@ import type {
   FunctionsDistributionsPermissionsRemoveResponse,
   FunctionsDistributionsPermissionsSetResponse,
   FunctionsWorkflowsStepsListResponse,
+  WorkflowsTriggersPermissionsAddResponse,
+  WorkflowsTriggersPermissionsListResponse,
+  WorkflowsTriggersPermissionsRemoveResponse,
+  WorkflowsTriggersPermissionsSetResponse,
 } from "./custom-response/index.ts";
 import type { RetryHandler, RetryHandlerState } from "./retry-handler/index.ts";
 import { RatelimitRetryHandler } from "./retry-handler/index.ts";
@@ -944,6 +1004,9 @@ export class SlackAPIClient {
         channel_id: params.channel_id,
         initial_comment: params.initial_comment,
         thread_ts: params.thread_ts,
+        username: params.username,
+        icon_url: params.icon_url,
+        icon_emoji: params.icon_emoji,
       });
       return {
         ok: true,
@@ -980,6 +1043,26 @@ export class SlackAPIClient {
     method: string,
   ): SlackAPI<A, R> {
     return self.#sendMultipartData.bind(self, method) as SlackAPI<A, R>;
+  }
+
+  #bindAdminAuditAnomalyAllowUpdateItem(
+    self: SlackAPIClient,
+  ): NoArgAllowedSlackAPI<
+    AdminAuditAnomalyAllowUpdateItemRequest,
+    AdminAuditAnomalyAllowUpdateItemResponse
+  > {
+    // This method takes JSON arrays. call() would join them with commas, so they are encoded here.
+    return (async (params: AdminAuditAnomalyAllowUpdateItemRequest = {}) =>
+      await self.call("admin.audit.anomaly.allow.updateItem", {
+        ...params,
+        trusted_cidr: params.trusted_cidr &&
+          JSON.stringify(params.trusted_cidr),
+        trusted_asns: params.trusted_asns &&
+          JSON.stringify(params.trusted_asns),
+      })) as NoArgAllowedSlackAPI<
+        AdminAuditAnomalyAllowUpdateItemRequest,
+        AdminAuditAnomalyAllowUpdateItemResponse
+      >;
   }
 
   #bindFilesUploadV2(
@@ -1060,6 +1143,27 @@ export class SlackAPIClient {
           AdminAppsConfigSetResponse
         >(this, "admin.apps.config.set"),
       },
+      permissions: {
+        add: this.#bindApiCall<
+          AdminAppsPermissionsAddRequest,
+          AdminAppsPermissionsAddResponse
+        >(this, "admin.apps.permissions.add"),
+        list: this.#bindApiCall<
+          AdminAppsPermissionsListRequest,
+          AdminAppsPermissionsListResponse
+        >(this, "admin.apps.permissions.list"),
+        remove: this.#bindApiCall<
+          AdminAppsPermissionsRemoveRequest,
+          AdminAppsPermissionsRemoveResponse
+        >(
+          this,
+          "admin.apps.permissions.remove",
+        ),
+        set: this.#bindApiCall<
+          AdminAppsPermissionsSetRequest,
+          AdminAppsPermissionsSetResponse
+        >(this, "admin.apps.permissions.set"),
+      },
     },
     analytics: {
       // SHORTCUT: admin.analytics.getFile returns a gzipped export file unless metadata_only is true;
@@ -1068,6 +1172,68 @@ export class SlackAPIClient {
         AdminAnalyticsGetFileRequest,
         AdminAnalyticsGetFileResponse
       >(this, "admin.analytics.getFile"),
+      members: {
+        activity: this.#bindNoArgAllowedApiCall<
+          AdminAnalyticsMembersActivityRequest,
+          AdminAnalyticsMembersActivityResponse
+        >(
+          this,
+          "admin.analytics.members.activity",
+        ),
+        metadata: this.#bindNoArgAllowedApiCall<
+          AdminAnalyticsMembersMetadataRequest,
+          AdminAnalyticsMembersMetadataResponse
+        >(
+          this,
+          "admin.analytics.members.metadata",
+        ),
+      },
+      messages: {
+        activity: this.#bindApiCall<
+          AdminAnalyticsMessagesActivityRequest,
+          AdminAnalyticsMessagesActivityResponse
+        >(
+          this,
+          "admin.analytics.messages.activity",
+        ),
+        metadata: this.#bindApiCall<
+          AdminAnalyticsMessagesMetadataRequest,
+          AdminAnalyticsMessagesMetadataResponse
+        >(
+          this,
+          "admin.analytics.messages.metadata",
+        ),
+      },
+      slackbot: {
+        skills: this.#bindNoArgAllowedApiCall<
+          AdminAnalyticsSlackbotSkillsRequest,
+          AdminAnalyticsSlackbotSkillsResponse
+        >(
+          this,
+          "admin.analytics.slackbot.skills",
+        ),
+        tools: this.#bindNoArgAllowedApiCall<
+          AdminAnalyticsSlackbotToolsRequest,
+          AdminAnalyticsSlackbotToolsResponse
+        >(
+          this,
+          "admin.analytics.slackbot.tools",
+        ),
+      },
+    },
+    audit: {
+      anomaly: {
+        allow: {
+          getItem: this.#bindNoArgAllowedApiCall<
+            AdminAuditAnomalyAllowGetItemRequest,
+            AdminAuditAnomalyAllowGetItemResponse
+          >(
+            this,
+            "admin.audit.anomaly.allow.getItem",
+          ),
+          updateItem: this.#bindAdminAuditAnomalyAllowUpdateItem(this),
+        },
+      },
     },
     auth: {
       policy: {
@@ -1272,6 +1438,21 @@ export class SlackAPIClient {
         this,
         "admin.conversations.setTeams",
       ),
+      bulkSetExcludeFromSlackAi: this.#bindApiCall<
+        AdminConversationsBulkSetExcludeFromSlackAiRequest,
+        AdminConversationsBulkSetExcludeFromSlackAiResponse
+      >(this, "admin.conversations.bulkSetExcludeFromSlackAi"),
+      bulkSetProperties: this.#bindApiCall<
+        AdminConversationsBulkSetPropertiesRequest,
+        AdminConversationsBulkSetPropertiesResponse
+      >(
+        this,
+        "admin.conversations.bulkSetProperties",
+      ),
+      kick: this.#bindApiCall<
+        AdminConversationsKickRequest,
+        AdminConversationsKickResponse
+      >(this, "admin.conversations.kick"),
       unarchive: this.#bindApiCall<
         AdminConversationsUnarchiveRequest,
         AdminConversationsUnarchiveResponse
@@ -1471,8 +1652,59 @@ export class SlackAPIClient {
         this,
         "admin.usergroups.removeChannels",
       ),
+      addUsers: this.#bindApiCall<
+        AdminUsergroupsAddUsersRequest,
+        AdminUsergroupsAddUsersResponse
+      >(this, "admin.usergroups.addUsers"),
+      create: this.#bindApiCall<
+        AdminUsergroupsCreateRequest,
+        AdminUsergroupsCreateResponse
+      >(this, "admin.usergroups.create"),
+      fetch: this.#bindApiCall<
+        AdminUsergroupsFetchRequest,
+        AdminUsergroupsFetchResponse
+      >(this, "admin.usergroups.fetch"),
+      removeTeams: this.#bindApiCall<
+        AdminUsergroupsRemoveTeamsRequest,
+        AdminUsergroupsRemoveTeamsResponse
+      >(
+        this,
+        "admin.usergroups.removeTeams",
+      ),
+      removeUsers: this.#bindApiCall<
+        AdminUsergroupsRemoveUsersRequest,
+        AdminUsergroupsRemoveUsersResponse
+      >(
+        this,
+        "admin.usergroups.removeUsers",
+      ),
+      update: this.#bindApiCall<
+        AdminUsergroupsUpdateRequest,
+        AdminUsergroupsUpdateResponse
+      >(this, "admin.usergroups.update"),
+      uploadUsers: this.#bindMultipartApiCall<
+        AdminUsergroupsUploadUsersRequest,
+        AdminUsergroupsUploadUsersResponse
+      >(
+        this,
+        "admin.usergroups.uploadUsers",
+      ),
     },
     users: {
+      access: {
+        pause: this.#bindApiCall<
+          AdminUsersAccessPauseRequest,
+          AdminUsersAccessPauseResponse
+        >(this, "admin.users.access.pause"),
+        resume: this.#bindApiCall<
+          AdminUsersAccessResumeRequest,
+          AdminUsersAccessResumeResponse
+        >(this, "admin.users.access.resume"),
+      },
+      deactivate: this.#bindApiCall<
+        AdminUsersDeactivateRequest,
+        AdminUsersDeactivateResponse
+      >(this, "admin.users.deactivate"),
       assign: this.#bindApiCall<
         AdminUsersAssignRequest,
         AdminUsersAssignResponse
@@ -1758,11 +1990,17 @@ export class SlackAPIClient {
         bulkUpdate: this.#bindApiCall<
           AppsUserConnectionBulkUpdateRequest,
           AppsUserConnectionBulkUpdateResponse
-        >(this, "apps.user.connection.bulkUpdate"),
+        >(
+          this,
+          "apps.user.connection.bulkUpdate",
+        ),
         requestAuth: this.#bindApiCall<
           AppsUserConnectionRequestAuthRequest,
           AppsUserConnectionRequestAuthResponse
-        >(this, "apps.user.connection.requestAuth"),
+        >(
+          this,
+          "apps.user.connection.requestAuth",
+        ),
       },
     },
   };
@@ -2256,6 +2494,15 @@ export class SlackAPIClient {
           this,
           "functions.workflows.steps.list",
         ),
+        responses: {
+          export: this.#bindApiCall<
+            FunctionsWorkflowsStepsResponsesExportRequest,
+            FunctionsWorkflowsStepsResponsesExportResponse
+          >(
+            this,
+            "functions.workflows.steps.responses.export",
+          ),
+        },
       },
     },
   };
@@ -2624,6 +2871,36 @@ export class SlackAPIClient {
         WorkflowsTriggersListRequest,
         WorkflowsTriggersListResponse
       >(this, "workflows.triggers.list"),
+      permissions: {
+        add: this.#bindApiCall<
+          WorkflowsTriggersPermissionsAddRequest,
+          WorkflowsTriggersPermissionsAddResponse
+        >(
+          this,
+          "workflows.triggers.permissions.add",
+        ),
+        list: this.#bindApiCall<
+          WorkflowsTriggersPermissionsListRequest,
+          WorkflowsTriggersPermissionsListResponse
+        >(
+          this,
+          "workflows.triggers.permissions.list",
+        ),
+        remove: this.#bindApiCall<
+          WorkflowsTriggersPermissionsRemoveRequest,
+          WorkflowsTriggersPermissionsRemoveResponse
+        >(
+          this,
+          "workflows.triggers.permissions.remove",
+        ),
+        set: this.#bindApiCall<
+          WorkflowsTriggersPermissionsSetRequest,
+          WorkflowsTriggersPermissionsSetResponse
+        >(
+          this,
+          "workflows.triggers.permissions.set",
+        ),
+      },
     },
     featured: {
       add: this.#bindApiCall<
