@@ -267,12 +267,16 @@ export interface AlertBlock extends Block<"alert"> {
 export interface CardBlock extends Block<"card"> {
   type: "card";
   hero_image?: ImageElement;
+  /** Shown next to the title. Use either `icon` or `slack_icon`, not both. */
   icon?: ImageElement;
+  /** One of Slack's built-in icons, shown in the same place as `icon`. */
+  slack_icon?: SlackIcon;
   title?: AnyTextField;
   subtitle?: AnyTextField;
   body?: AnyTextField;
   /** Shown below the body. 200 characters at most. */
   subtext?: AnyTextField;
+  /** 3 buttons at most. */
   actions?: Button[];
 }
 
@@ -330,11 +334,13 @@ export interface DataTableBlock extends Block<"data_table"> {
   row_header_column_index?: number;
 }
 
-// https://docs.slack.dev/reference/block-kit/blocks/task-card-block
+// https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object
 export interface SlackIcon {
   type: "icon";
   name: string;
 }
+
+// https://docs.slack.dev/reference/block-kit/blocks/task-card-block
 export interface TaskCardBlock extends Block<"task_card"> {
   type: "task_card";
   task_id: string;

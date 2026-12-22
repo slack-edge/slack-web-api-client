@@ -340,8 +340,13 @@ describe("Block Kit types", () => {
         },
       ],
     };
-    const messageBlocks: AnyMessageBlock[] = [block];
-    assert.equal(messageBlocks.length, 1);
+    const slackIconBlock: CardBlock = {
+      type: "card",
+      slack_icon: { type: "icon", name: "calendar" },
+      title: { type: "plain_text", text: "Music Dance Experience" },
+    };
+    const messageBlocks: AnyMessageBlock[] = [block, slackIconBlock];
+    assert.equal(messageBlocks.length, 2);
     assert.equal(block.actions?.length, 1);
   });
 
