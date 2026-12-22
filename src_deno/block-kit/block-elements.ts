@@ -162,6 +162,11 @@ export interface StaticSelect
     label: PlainTextField;
     options: PlainTextOption[];
   }[];
+  /**
+   * Shows a search input that filters the options.
+   * Without it, Slack stops showing one from January 13, 2027: https://docs.slack.dev/changelog/2026/12/16/static-select-search-input
+   */
+  show_search_input?: boolean;
 }
 export interface MultiStaticSelect
   extends

@@ -331,6 +331,7 @@ describe("Block Kit types", () => {
         alt_text: "Sample hero image",
       },
       body: { type: "mrkdwn", text: "Please enjoy each card equally." },
+      subtext: { type: "plain_text", text: "12 people accepted" },
       actions: [
         {
           type: "button",
