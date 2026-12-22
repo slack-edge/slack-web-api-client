@@ -271,6 +271,8 @@ export interface CardBlock extends Block<"card"> {
   title?: AnyTextField;
   subtitle?: AnyTextField;
   body?: AnyTextField;
+  /** Shown below the body. 200 characters at most. */
+  subtext?: AnyTextField;
   actions?: Button[];
 }
 
