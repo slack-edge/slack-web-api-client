@@ -185,6 +185,8 @@ export type { DndInfoResponse } from "./DndInfoResponse.ts";
 export type { DndSetSnoozeResponse } from "./DndSetSnoozeResponse.ts";
 export type { DndTeamInfoResponse } from "./DndTeamInfoResponse.ts";
 export type { EmojiListResponse } from "./EmojiListResponse.ts";
+export type { EntityAcknowledgeCommentActionResponse } from "./EntityAcknowledgeCommentActionResponse.ts";
+export type { EntityPresentCommentsResponse } from "./EntityPresentCommentsResponse.ts";
 export type { EntityPresentDetailsResponse } from "./EntityPresentDetailsResponse.ts";
 export type { FilesCompleteUploadExternalResponse } from "./FilesCompleteUploadExternalResponse.ts";
 export type { FilesDeleteResponse } from "./FilesDeleteResponse.ts";
@@ -205,6 +207,7 @@ export type { FunctionsCompleteSuccessResponse } from "./FunctionsCompleteSucces
 export type { MigrationExchangeResponse } from "./MigrationExchangeResponse.ts";
 export type { OAuthV2AccessResponse } from "./OAuthV2AccessResponse.ts";
 export type { OAuthV2ExchangeResponse } from "./OAuthV2ExchangeResponse.ts";
+export type { OAuthV2UserAccessResponse } from "./OAuthV2UserAccessResponse.ts";
 export type { OpenIDConnectTokenResponse } from "./OpenIDConnectTokenResponse.ts";
 export type { OpenIDConnectUserInfoResponse } from "./OpenIDConnectUserInfoResponse.ts";
 export type { PinsAddResponse } from "./PinsAddResponse.ts";

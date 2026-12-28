@@ -23,8 +23,12 @@ export interface ManifestDisplayInformation {
 }
 
 export interface ManifestFeatures {
+  agent_view?: ManifestAgentView;
+  /** The older Assistant experience. New apps can only use `agent_view`. */
+  assistant_view?: ManifestAssistantView;
   app_home?: ManifestAppHome;
   bot_user?: ManifestBotUser;
+  code_channels?: ManifestCodeChannels;
   shortcuts?: ManifestShortcut[];
   slash_commands?: ManifestSlashCommand[];
   unfurl_domains?: string[];
@@ -39,6 +43,41 @@ export interface ManifestAppHome {
 export interface ManifestBotUser {
   display_name: string;
   always_online?: boolean;
+}
+
+export interface ManifestSuggestedPrompt {
+  title: string;
+  message: string;
+}
+
+export interface ManifestAgentAction {
+  name: string;
+  description: string;
+}
+
+export interface ManifestAgentView {
+  /** Max 300 characters. */
+  agent_description: string;
+  /** Max 4 prompts. */
+  suggested_prompts?: ManifestSuggestedPrompt[];
+  actions?: ManifestAgentAction[];
+}
+
+export interface ManifestAssistantView {
+  /** Max 300 characters. */
+  assistant_description: string;
+  /** Max 4 prompts. */
+  suggested_prompts?: ManifestSuggestedPrompt[];
+  actions?: ManifestAgentAction[];
+}
+
+export interface ManifestCodeChannels {
+  /** When true, the app receives app_mention events and can call agents.conversations.* methods. */
+  enabled?: boolean;
+  /** Where Slack delivers runtime-registered slash commands. Not needed for Socket Mode or hosted apps. */
+  slash_command_url?: string;
+  /** Defaults to true. */
+  suppress_mention_ephemeral?: boolean;
 }
 
 export interface ManifestShortcut {

@@ -11,6 +11,7 @@ export type BookmarksListResponse = SlackAPIResponse & {
   ok: boolean;
   provided?: string;
   response_metadata?: ResponseMetadata;
+  warning?: string;
 };
 
 export interface Bookmark {
@@ -26,6 +27,7 @@ export interface Bookmark {
   last_updated_by_team_id?: string;
   last_updated_by_user_id?: string;
   link?: string;
+  parent_id?: string;
   rank?: string;
   shortcut_id?: string;
   title?: string;

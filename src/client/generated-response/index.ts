@@ -185,6 +185,8 @@ export type { DndInfoResponse } from "./DndInfoResponse";
 export type { DndSetSnoozeResponse } from "./DndSetSnoozeResponse";
 export type { DndTeamInfoResponse } from "./DndTeamInfoResponse";
 export type { EmojiListResponse } from "./EmojiListResponse";
+export type { EntityAcknowledgeCommentActionResponse } from "./EntityAcknowledgeCommentActionResponse";
+export type { EntityPresentCommentsResponse } from "./EntityPresentCommentsResponse";
 export type { EntityPresentDetailsResponse } from "./EntityPresentDetailsResponse";
 export type { FilesCompleteUploadExternalResponse } from "./FilesCompleteUploadExternalResponse";
 export type { FilesDeleteResponse } from "./FilesDeleteResponse";
@@ -205,6 +207,7 @@ export type { FunctionsCompleteSuccessResponse } from "./FunctionsCompleteSucces
 export type { MigrationExchangeResponse } from "./MigrationExchangeResponse";
 export type { OAuthV2AccessResponse } from "./OAuthV2AccessResponse";
 export type { OAuthV2ExchangeResponse } from "./OAuthV2ExchangeResponse";
+export type { OAuthV2UserAccessResponse } from "./OAuthV2UserAccessResponse";
 export type { OpenIDConnectTokenResponse } from "./OpenIDConnectTokenResponse";
 export type { OpenIDConnectUserInfoResponse } from "./OpenIDConnectUserInfoResponse";
 export type { PinsAddResponse } from "./PinsAddResponse";
