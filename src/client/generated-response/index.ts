@@ -234,6 +234,15 @@ export type { SlackListsItemsInfoResponse } from "./SlackListsItemsInfoResponse"
 export type { SlackListsItemsListResponse } from "./SlackListsItemsListResponse";
 export type { SlackListsItemsUpdateResponse } from "./SlackListsItemsUpdateResponse";
 export type { SlackListsUpdateResponse } from "./SlackListsUpdateResponse";
+export type { SlackbotSkillSetsCreateResponse } from "./SlackbotSkillSetsCreateResponse";
+export type { SlackbotSkillSetsDeleteResponse } from "./SlackbotSkillSetsDeleteResponse";
+export type { SlackbotSkillSetsInfoResponse } from "./SlackbotSkillSetsInfoResponse";
+export type { SlackbotSkillSetsItemsAddResponse } from "./SlackbotSkillSetsItemsAddResponse";
+export type { SlackbotSkillSetsItemsRemoveResponse } from "./SlackbotSkillSetsItemsRemoveResponse";
+export type { SlackbotSkillSetsLibraryAddResponse } from "./SlackbotSkillSetsLibraryAddResponse";
+export type { SlackbotSkillSetsLibraryRemoveResponse } from "./SlackbotSkillSetsLibraryRemoveResponse";
+export type { SlackbotSkillSetsListResponse } from "./SlackbotSkillSetsListResponse";
+export type { SlackbotSkillSetsUpdateResponse } from "./SlackbotSkillSetsUpdateResponse";
 export type { StarsAddResponse } from "./StarsAddResponse";
 export type { StarsListResponse } from "./StarsListResponse";
 export type { StarsRemoveResponse } from "./StarsRemoveResponse";
