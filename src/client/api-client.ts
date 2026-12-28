@@ -844,6 +844,7 @@ export class SlackAPIClient {
           token: params.token,
           filename: f.filename,
           length: bodyLength,
+          alt_txt: f.alt_text,
           snippet_type: f.snippet_type,
         });
         const { upload_url, file_id } = getUrl;

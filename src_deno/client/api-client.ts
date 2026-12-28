@@ -893,6 +893,7 @@ export class SlackAPIClient {
           token: params.token,
           filename: f.filename,
           length: bodyLength,
+          alt_txt: f.alt_text,
           snippet_type: f.snippet_type,
         });
         const { upload_url, file_id } = getUrl;
@@ -1758,11 +1759,17 @@ export class SlackAPIClient {
         bulkUpdate: this.#bindApiCall<
           AppsUserConnectionBulkUpdateRequest,
           AppsUserConnectionBulkUpdateResponse
-        >(this, "apps.user.connection.bulkUpdate"),
+        >(
+          this,
+          "apps.user.connection.bulkUpdate",
+        ),
         requestAuth: this.#bindApiCall<
           AppsUserConnectionRequestAuthRequest,
           AppsUserConnectionRequestAuthResponse
-        >(this, "apps.user.connection.requestAuth"),
+        >(
+          this,
+          "apps.user.connection.requestAuth",
+        ),
       },
     },
   };
