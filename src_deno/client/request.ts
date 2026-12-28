@@ -61,11 +61,13 @@ export interface AdminAppsApproveRequest extends SlackAPIRequest {
   app_id?: string;
   request_id?: string;
   team_id?: string;
+  enterprise_id?: string;
 }
 export interface AdminAppsApprovedListRequest
   extends SlackAPIRequest, CursorPaginationEnabled {
   team_id?: string;
   enterprise_id?: string;
+  certified?: boolean;
 }
 export interface AdminAppsClearResolutionRequest extends SlackAPIRequest {
   app_id: string;
@@ -80,16 +82,19 @@ export interface AdminAppsRequestsCancelRequest extends SlackAPIRequest {
 export interface AdminAppsRequestsListRequest
   extends SlackAPIRequest, CursorPaginationEnabled {
   team_id?: string;
+  enterprise_id?: string;
 }
 export interface AdminAppsRestrictRequest extends SlackAPIRequest {
   app_id?: string;
   request_id?: string;
   team_id?: string;
+  enterprise_id?: string;
 }
 export interface AdminAppsRestrictedListRequest
   extends SlackAPIRequest, CursorPaginationEnabled {
   team_id?: string;
   enterprise_id?: string;
+  certified?: boolean;
 }
 export interface AdminAppsUninstallRequest extends SlackAPIRequest {
   app_id: string;
@@ -415,6 +420,7 @@ export interface AdminUsersAssignRequest extends SlackAPIRequest {
   user_id: string;
   is_restricted?: boolean;
   is_ultra_restricted?: boolean;
+  channel_ids?: string | string[];
 }
 export interface AdminUsersGetExpirationRequest extends SlackAPIRequest {
   user_id?: string;
@@ -694,6 +700,8 @@ export interface AppsEventAuthorizationsListRequest
 
 export interface AppsManifestCreateRequest extends SlackAPIRequest {
   manifest: ManifestParams | string;
+  /** Also return an app-level token in `app_token`. The manifest must set `settings.socket_mode_enabled` to `true`. */
+  generate_app_token?: boolean;
 }
 export interface AppsManifestDeleteRequest extends SlackAPIRequest {
   app_id: string;
@@ -714,6 +722,10 @@ export interface AppsUninstallRequest extends SlackAPIRequest {
   client_id: string;
   client_secret: string;
 }
+export interface AppsUserConnectionUpdateRequest extends SlackAPIRequest {
+  user_id?: string;
+  status?: string;
+}
 export interface AppsUserConnectionBulkUpdateRequest extends SlackAPIRequest {
   connected_user_ids?: string[];
   disconnected_user_ids?: string[];
@@ -723,10 +735,6 @@ export interface AppsUserConnectionRequestAuthRequest extends SlackAPIRequest {
   user_id?: string;
   // JSON object (or a serialized string) describing the primary provider
   primary_provider?: Record<string, any> | string;
-}
-export interface AppsUserConnectionUpdateRequest extends SlackAPIRequest {
-  user_id?: string;
-  status?: string;
 }
 
 /*
@@ -738,6 +746,11 @@ export interface AssistantThreadsSetStatusRequest extends SlackAPIRequest {
   thread_ts: string;
   status: string;
   loading_messages?: string[];
+
+  // with chat:write.customize
+  icon_emoji?: string;
+  icon_url?: string;
+  username?: string;
 }
 export interface AssistantThreadsSetSuggestedPromptsRequest
   extends SlackAPIRequest {
@@ -966,6 +979,8 @@ export interface ChatPostEphemeralRequest extends SlackAPIRequest {
   blocks?: AnyMessageBlock[];
   attachments?: MessageAttachment[];
   thread_ts?: string;
+  /** Only Work Object `entities` are supported; `event_type` / `event_payload` are ignored for ephemeral messages. */
+  metadata?: { entities: EntityMetadata[] };
 
   // with chat:write.customize
   icon_emoji?: string;
@@ -1116,6 +1131,11 @@ export interface ChatStartStreamRequest extends SlackAPIRequest {
   task_display_mode?: string;
   recipient_user_id?: string;
   recipient_team_id?: string;
+
+  // with chat:write.customize
+  icon_emoji?: string;
+  icon_url?: string;
+  username?: string;
 }
 export interface ChatStopStreamRequest extends SlackAPIRequest {
   channel: string;
@@ -1124,6 +1144,8 @@ export interface ChatStopStreamRequest extends SlackAPIRequest {
   chunks?: AnyMessageChunk[];
   blocks?: AnyMessageBlock[];
   metadata?: MessageMetadata;
+  /** The agent session status to set after the stream stops (default: `active`). */
+  session_status?: AgentSessionStatus;
 }
 
 /*
@@ -1177,6 +1199,7 @@ export interface ConversationsInviteSharedRequest extends SlackAPIRequest {
   channel: string;
   emails?: string[];
   user_ids?: string[];
+  external_limited?: boolean; // default: true
 }
 export interface ConversationsJoinRequest extends SlackAPIRequest {
   channel: string;
@@ -1237,7 +1260,8 @@ export interface ConversationsUnarchiveRequest extends SlackAPIRequest {
 }
 export interface ConversationsCanvasesCreateRequest extends SlackAPIRequest {
   channel_id: string;
-  document_content: CanvasDocumentContent;
+  document_content?: CanvasDocumentContent;
+  title?: string;
 }
 export interface ConversationsExternalInvitePermissionsSetRequest
   extends SlackAPIRequest {
@@ -1276,12 +1300,14 @@ export type DndEndDndRequest = SlackAPIRequest;
 export type DndEndSnoozeRequest = SlackAPIRequest;
 export interface DndInfoRequest extends SlackAPIRequest {
   user: string;
+  team_id?: string; // required if org token is used
 }
 export interface DndSetSnoozeRequest extends SlackAPIRequest {
   num_minutes: number;
 }
 export interface DndTeamInfoRequest extends SlackAPIRequest {
   users?: string | string[];
+  team_id?: string; // required if org token is used
 }
 
 /*
@@ -1384,6 +1410,8 @@ export type FilesUploadV2Request =
 export interface FilesGetUploadURLExternalRequest extends SlackAPIRequest {
   filename: string;
   length: number;
+  alt_txt?: string; // Description of image for screen-reader
+  /** @deprecated Slack does not accept this name. Use `alt_txt` instead. */
   alt_text?: string;
   snippet_type?: string;
 }
@@ -1519,6 +1547,7 @@ export interface OAuthV2AccessRequest extends SlackAPIRequest {
   redirect_uri?: string;
   grant_type?: string;
   refresh_token?: string;
+  assertion?: string; // identity assertion JWT authorization grant
 }
 export interface OAuthV2ExchangeRequest extends SlackAPIRequest {
   client_id: string;
@@ -1535,6 +1564,7 @@ export interface OpenIDConnectTokenRequest extends SlackAPIRequest {
   redirect_uri?: string;
   grant_type?: "authorization_code" | "refresh_token";
   refresh_token?: string;
+  code_verifier?: string; // PKCE; required when the authorization request had a `code_challenge`
 }
 export type OpenIDConnectUserInfoRequest = SlackAPIRequest;
 
@@ -1614,7 +1644,9 @@ export interface SearchAllRequest
 export interface SearchFilesRequest
   extends SlackAPIRequest, TraditionalPagingEnabled, Searchable {}
 export interface SearchMessagesRequest
-  extends SlackAPIRequest, TraditionalPagingEnabled, Searchable {}
+  extends SlackAPIRequest, TraditionalPagingEnabled, Searchable {
+  cursor?: string; // send `*` for the first call, then the returned `next_cursor`
+}
 
 /*
  * `slackLists.*`
@@ -1632,6 +1664,8 @@ export interface SlackListsAccessSetRequest extends SlackAPIRequest {
 }
 export interface SlackListsCreateRequest extends SlackAPIRequest {
   name: string;
+  description_blocks?: AnyMessageBlock[];
+  /** @deprecated Slack does not accept this name. Use `description_blocks` instead. */
   description_block?: AnyMessageBlock[];
   // deno-lint-ignore no-explicit-any
   schema?: any;
@@ -1656,11 +1690,11 @@ export interface SlackListsItemsCreateRequest extends SlackAPIRequest {
 }
 export interface SlackListsItemsDeleteMultipleRequest extends SlackAPIRequest {
   list_id: string;
-  id: string;
+  ids: string[];
 }
 export interface SlackListsItemsDeleteRequest extends SlackAPIRequest {
   list_id: string;
-  ids: string[];
+  id: string;
 }
 export interface SlackListsItemsInfoRequest extends SlackAPIRequest {
   list_id: string;
@@ -1672,6 +1706,8 @@ export interface SlackListsItemsListRequest extends SlackAPIRequest {
   limit?: number;
   cursor?: string;
   archived?: boolean;
+  /** Set to `true` to also return the parent `list` object. */
+  include_list?: boolean;
 }
 export interface SlackListsItemsUpdateRequest extends SlackAPIRequest {
   list_id: string;
@@ -1681,6 +1717,8 @@ export interface SlackListsItemsUpdateRequest extends SlackAPIRequest {
 export interface SlackListsUpdateRequest extends SlackAPIRequest {
   id: string;
   name?: string;
+  description_blocks?: AnyMessageBlock[];
+  /** @deprecated Slack does not accept this name. Use `description_blocks` instead. */
   description_block?: AnyMessageBlock[];
   // deno-lint-ignore no-explicit-any
   schema?: any;
@@ -1712,6 +1750,8 @@ export interface StarsRemoveRequest extends SlackAPIRequest {
  */
 export interface TeamAccessLogsRequest extends SlackAPIRequest {
   before?: number;
+  cursor?: string;
+  limit?: number; // when set, results use cursor-based pagination
   count?: number;
   page?: number;
   team_id?: string;
@@ -1773,17 +1813,21 @@ export interface UsergroupsCreateRequest extends SlackAPIRequest {
   description?: string;
   handle?: string;
   include_count?: boolean;
+  team_id?: string; // required if org token is used
 }
 export interface UsergroupsDisableRequest extends SlackAPIRequest {
   usergroup: string;
   include_count?: boolean;
+  team_id?: string; // required if org token is used
 }
 export interface UsergroupsEnableRequest extends SlackAPIRequest {
   usergroup: string;
   include_count?: boolean;
+  team_id?: string; // required if org token is used
 }
 export interface UsergroupsListRequest extends SlackAPIRequest {
   include_count?: boolean;
+  team_id?: string; // required if org token is used
   include_disabled?: boolean;
   include_users?: boolean;
 }
@@ -1793,16 +1837,19 @@ export interface UsergroupsUpdateRequest extends SlackAPIRequest {
   description?: string;
   handle?: string;
   include_count?: boolean;
+  team_id?: string; // required if org token is used
   name?: string;
 }
 export interface UsergroupsUsersListRequest extends SlackAPIRequest {
   usergroup: string;
   include_disabled?: boolean;
+  team_id?: string; // required if org token is used
 }
 export interface UsergroupsUsersUpdateRequest extends SlackAPIRequest {
   usergroup: string;
   users: string | string[];
   include_count?: boolean;
+  team_id?: string; // required if org token is used
 }
 
 /*

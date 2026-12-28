@@ -396,13 +396,16 @@ export type ContainerChildBlock =
   | LayoutBlock;
 export interface ContainerBlock extends Block<"container"> {
   type: "container";
-  title: PlainTextField;
+  // must supply one of (if both are set, `rich_text_title` takes precedence):
+  title?: PlainTextField;
+  rich_text_title?: RichTextBlock;
   child_blocks: ContainerChildBlock[];
   subtitle?: AnyTextField;
   icon?: ImageElement;
   width?: "narrow" | "standard" | "wide" | "full";
   is_collapsible?: boolean;
   default_collapsed?: boolean;
+  has_header_divider?: boolean; // applies only when the container is not collapsible
 }
 
 // Blocks allowed in `fallback`, rendered by clients that do not support the parent block

@@ -6,6 +6,7 @@
 import type { SlackAPIResponse } from "../response.ts";
 export type AppsManifestCreateResponse = SlackAPIResponse & {
   app_id?: string;
+  app_token?: string;
   credentials?: Credentials;
   error?: string;
   errors?: Error[];
